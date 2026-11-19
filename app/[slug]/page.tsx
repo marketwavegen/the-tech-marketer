@@ -35,12 +35,16 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
   if (landings[slug]) return <div className="wrap"><LandingPage l={landings[slug]} /></div>;
 
+  // proxy.ts normally sends WordPress pages and white papers to WordPress before this renders.
+  // These are the safety net if it could not (e.g. WordPress was briefly unreachable): never draw
+  // Elementor/MetForm pages here, they only work with WordPress's own scripts.
   const post = await getPostBySlug(slug);
-  const entry = post ?? (await getPageBySlug(slug));
-  if (!entry) notFound();
-
-  // White papers have a MetForm lead form: let WordPress serve them (what the routing layer does in production).
-  if (post && isWhitePaper(post)) redirect(`${WP}/${slug}/`);
+  if (!post) {
+    if (await getPageBySlug(slug)) redirect(`${WP}/${slug}/`);
+    notFound();
+  }
+  if (isWhitePaper(post)) redirect(`${WP}/${slug}/`);
+  const entry = post;
 
   const f = post ? featured(post) : null;
   const cat = post ? primaryCategory(post) : undefined;
