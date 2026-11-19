@@ -1,0 +1,12 @@
+<!-- @dsCard group="Controls" height=200 subtitle="Primary, secondary and text buttons with focus and disabled states" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap"><style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.5}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.s{padding:var(--space-5);display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}
+.b{font:600 15px/20px var(--font-sans);padding:12px 18px;border-radius:var(--radius-md);border:1px solid transparent;cursor:pointer;min-height:44px}
+.p{background:var(--action);color:var(--on-action)}.p:hover{background:var(--action-hover)}
+.o{background:none;color:var(--ink);border-color:var(--border-strong)}.o:hover{background:var(--surface-2)}
+.t{background:none;color:var(--action);padding-left:0;padding-right:0}.t:hover{color:var(--action-hover);text-decoration:underline}
+.f{outline:2px solid var(--action);outline-offset:2px}.d{opacity:.45;cursor:not-allowed}
+</style></head><body><div class="s">
+<button class="b p">Get the white paper</button><button class="b p f">Focused</button><button class="b p d" disabled>Disabled</button>
+<button class="b o">Subscribe</button><button class="b t">Read the full story</button></div></body></html>

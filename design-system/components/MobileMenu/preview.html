@@ -1,0 +1,20 @@
+<!-- @dsCard group="Navigation" height=520 width=375 subtitle="Mobile header with the drawer open and Entertainment expanded" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,700;1,400&display=swap"><style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-sans);line-height:1.5}a{color:inherit;text-decoration:none}h1,h2,h3,p{margin:0}
+.bar{height:60px;display:flex;align-items:center;gap:4px;padding:0 var(--space-4);border-bottom:1px solid var(--rule)}
+.logo{height:38px;margin-right:auto;display:block}
+[data-theme="dark"] .logo{background:#fff;padding:3px 8px;border-radius:var(--radius-md)}
+.ic{width:44px;height:44px;display:grid;place-items:center;border:0;background:none;color:var(--ink)}
+ul{list-style:none;margin:0;padding:0 var(--space-4) var(--space-4)}
+.row{display:flex;justify-content:space-between;align-items:center;min-height:52px;width:100%;border:0;border-bottom:1px solid var(--rule);background:none;color:var(--ink);font:700 17px/24px var(--font-sans);text-align:left;padding:0}
+.kids{background:var(--surface);border-bottom:1px solid var(--rule);padding:4px var(--space-4)}
+.kids a{display:block;padding:12px 0;font:600 16px/22px var(--font-sans);color:var(--ink-muted)}
+</style></head><body>
+<div class="bar"><img class="logo" src="/_blob/1a87f50a84aa2fc45c8f52f98ed23953" alt="The Tech Marketer">
+<button class="ic" aria-label="Switch theme"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+<button class="ic" aria-label="Close menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<ul><li><a class="row" href="#">Home</a></li><li><a class="row" href="#">Technology</a></li>
+<li><button class="row" aria-expanded="true">Entertainment <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="transform:rotate(180deg)"><path d="m6 9 6 6 6-6"/></svg></button><div class="kids"><a href="#">Memes</a><a href="#">Quiz</a></div></li>
+<li><a class="row" href="#">Marketing</a></li><li><a class="row" href="#">Politics</a></li>
+<li><button class="row" aria-expanded="false">Visionary Vault <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m6 9 6 6 6-6"/></svg></button></li></ul>
+</body></html>

@@ -1,0 +1,1 @@
+`ttm-main-logo.png` is the live site's wordmark (437 × 114 PNG, transparent background): blue block letters with a lime outline, black tagline "Bridging worlds. Your ally in digital excellence." It is a single raster file with no dark-mode variant. On `paper` in dark mode place it on a white plate (`#ffffff`, 3px 8px padding, `radius-md`). Use it with `<img>` only.

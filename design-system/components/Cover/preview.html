@@ -1,0 +1,25 @@
+<!-- @dsCard height=320 -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400&family=Source+Serif+4:wght@700&display=swap"><style>
+*{box-sizing:border-box}html,body{margin:0}body{width:960px;height:320px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+svg{position:absolute;left:0;top:0;width:960px;height:320px}
+.blue{fill:var(--brand-blue)}.ink{fill:var(--ink)}.lime{fill:var(--highlight)}.tint{fill:var(--blue-tint)}
+.cut{stroke:var(--paper);stroke-width:1;fill:none}
+.text{position:absolute;left:40px;bottom:32px;width:440px}
+h1{margin:0;font:700 96px/.95 var(--font-serif);letter-spacing:-1px;color:var(--ink)}
+p{margin:16px 0 0;font:400 14px/20px var(--font-sans);color:var(--ink-muted)}
+</style></head><body>
+<svg viewBox="0 0 960 320" aria-hidden="true">
+<!-- Derivation
+ blocks: brand-blue 208x320 slab at x528; ink 224x176 bleeding top-right; highlight 96x144; blue-tint 128x144. All square (radius-none).
+ arrangement: one tall blue slab with three satellites stepping off the right edge, widths 208/224/96/128 (steps of 8).
+ pattern: editorial publisher, serif, "rules not boxes" row -> four hairline rules at 64px pitch cut out of the blocks in paper colour, none left of x528.
+ scales: pitch 64 (8 x space-3 steps), block edges on 8px multiples, radius-none; the name sits left of x480. -->
+<rect class="blue" x="528" y="0" width="208" height="320"/>
+<rect class="ink" x="736" y="0" width="224" height="176"/>
+<rect class="lime" x="736" y="176" width="96" height="144"/>
+<rect class="tint" x="832" y="176" width="128" height="144"/>
+<line class="cut" x1="528" y1="64" x2="960" y2="64"/><line class="cut" x1="528" y1="128" x2="960" y2="128"/>
+<line class="cut" x1="528" y1="192" x2="960" y2="192"/><line class="cut" x1="528" y1="256" x2="960" y2="256"/>
+</svg>
+<div class="text"><h1>The Tech<br>Marketer</h1><p>Bridging worlds. Your ally in digital excellence.</p></div>
+</body></html>
