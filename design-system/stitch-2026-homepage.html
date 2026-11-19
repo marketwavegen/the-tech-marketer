@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Tech Marketer - 2026 Homepage</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+            sans: ['"Libre Franklin"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            brand: '#0070BA',
+            'brand-blue': '#0086D2',
+            hairline: '#dde0e4',
+            darkband: '#0f1114',
+            meta: '#6b7280',
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    body {
+      font-family: 'Libre Franklin', sans-serif;
+      color: #111827;
+      background-color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+    .headline {
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0070BA;
+    }
+    .section-header {
+      border-top: 2px solid #000000;
+      padding-top: 8px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-family: 'Libre Franklin', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #000000;
+    }
+    .hairline-b {
+      border-bottom: 1px solid #dde0e4;
+    }
+    .hairline-t {
+      border-top: 1px solid #dde0e4;
+    }
+    .hairline-r {
+      border-right: 1px solid #dde0e4;
+    }
+    .hairline-l {
+      border-left: 1px solid #dde0e4;
+    }
+    /* Square corners, no transitions/shadows/pill chips */
+    * {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+    .footer-logo-plate {
+      border-radius: 4px !important;
+      padding: 3px 8px;
+    }
+    .btn-rounded-custom {
+      border-radius: 4px !important;
+    }
+  </style>
+</head>
+<body class="bg-white text-gray-900 selection:bg-blue-100 selection:text-blue-900">
+<!-- 1) HEADER -->
+<header class="w-full bg-white hairline-b">
+<!-- Thin utility bar -->
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 h-8 flex items-center justify-between text-[11px] text-gray-600 hairline-b">
+<div class="font-medium tracking-wide">
+        Thursday, November 19, 2026
+      </div>
+<div class="flex items-center space-x-5">
+<a class="hover:text-black transition-colors font-medium" href="#newsletter">Newsletter</a>
+<button aria-label="Search" class="hover:text-black flex items-center text-gray-700">
+<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Main brand bar -->
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+<div class="flex items-center">
+<a class="inline-block" href="#"><div style="margin: 0; padding: 0;"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 800; color: #0086D2; line-height: 1.1; margin: 0; padding: 0; display: block;">The Tech Marketer</span><span style="font-family: 'Libre Franklin', sans-serif; font-size: 11px; color: #101214; font-weight: 400; margin-top: 2px; display: block;">Bridging worlds. Your ally in digital excellence.</span></div></a>
+</div>
+</div>
+<!-- Navigation Menu Bar -->
+<div class="max-w-[1280px] mx-auto px-4 sm:px-6 hairline-t">
+<nav class="flex items-center space-x-7 text-[13px] font-semibold text-gray-800 tracking-wide py-2.5">
+<a class="text-black border-b-2 border-black pb-1 -mb-[11px] pt-1" href="#">Home</a>
+<a class="hover:text-brand transition-colors" href="#">Technology</a>
+<div class="relative group">
+<button class="flex items-center space-x-1 hover:text-brand focus:outline-none">
+<span>Entertainment</span>
+<svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute left-0 top-full hidden group-hover:block bg-white border border-[#dde0e4] py-1.5 w-36 z-50">
+<a class="block px-4 py-1.5 text-xs text-gray-700 hover:bg-gray-50 hover:text-black" href="#">Memes</a>
+<a class="block px-4 py-1.5 text-xs text-gray-700 hover:bg-gray-50 hover:text-black" href="#">Quiz</a>
+</div>
+</div>
+<a class="hover:text-brand transition-colors" href="#">Marketing</a>
+<a class="hover:text-brand transition-colors" href="#">Politics</a>
+<div class="relative group">
+<button class="flex items-center space-x-1 hover:text-brand focus:outline-none">
+<span>Visionary Vault</span>
+<svg class="w-3 h-3 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 9l-7 7-7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="absolute left-0 top-full hidden group-hover:block bg-white border border-[#dde0e4] py-1.5 w-40 z-50">
+<a class="block px-4 py-1.5 text-xs text-gray-700 hover:bg-gray-50 hover:text-black" href="#">Whitepaper</a>
+</div>
+</div>
+</nav>
+</div>
+</header>
+<!-- MAIN CONTAINER (1280px max) -->
+<main class="max-w-[1280px] mx-auto px-4 sm:px-6 pt-6 pb-12">
+<!-- 2) LEAD AREA (Asymmetric Grid) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-8 hairline-b">
+<!-- Left large lead story (8 cols) -->
+<article class="lg:col-span-8 flex flex-col justify-between">
+<div>
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-100 mb-4">
+<img alt="Intermodal freight containers and shipping logistics hub" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoPxGs96bB3QZyZlNNDTmXGlbZwYF1i3bn35djhGsNSkEwZYy2P_LQdUPJNmNQX9-2eAMXnaR5-Z0v_tH7-1a_XUT0i_7mAH9t6T_jHoDg-am-He8y1Y9PuDIhPPOgK50kf3amNeJBtvem9YYadnd9FjFKeTKIq96pgDje-dGcWsgNB4ZPEnmWy5fBDYVXSStm243xZ5NqcT31gIY5IJnIB4ll674B_M-VM0BxeBZsNyOsHmM6cm3qMSkDaHfQUr4oS6rt1yhJPgE"/>
+</div>
+<div class="kicker mb-2">BUSINESS</div>
+<h1 class="headline text-2xl sm:text-3xl lg:text-[34px] text-gray-950 mb-3 hover:text-brand cursor-pointer">
+            Rising Transportation Costs Are Reshaping US Supply Chains
+          </h1>
+<p class="text-base text-gray-700 font-normal leading-relaxed mb-3">
+            Rising transportation costs are forcing American manufacturers and shippers into decisions that were unthinkable a few years ago.
+          </p>
+</div>
+<div class="text-xs text-gray-500 font-medium">
+          Nov 18, 2026
+        </div>
+</article>
+<!-- Right column: Top headlines list (4 cols) -->
+<aside class="lg:col-span-4 lg:pl-6 lg:hairline-l flex flex-col">
+<div class="section-header">
+<h2 class="section-title">Top headlines</h2>
+</div>
+<div class="divide-y divide-[#dde0e4] flex-1 flex flex-col justify-between">
+<!-- Item 1 -->
+<article class="py-3.5 first:pt-0 group flex items-start space-x-3.5">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                Apple Outage: iCloud, Apple Pay and App Store Hit by Major Service Disruption
+              </h3>
+</div>
+<div class="w-24 aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Data center server network lights" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4eEQPDKk1Vjnnr1wB52bWIaFKWFj-8zB0oLtlk004gJRZzJcprrJsFo6AZ_3vB8e8SQh1rKe0hrXDvKTbmJE2hWVV4KvuuMWZ_Q_xUfnVRamT2qSLURKVtVv38Ds4EdZbccXlLEu8oOdXW7hUIGM5WaKkV3990hsJrBKeoIzscBuLRrkOTS4zKCuD1brOhNbKdtaBiR4n8bvlwKeoSagHG_5l6kE6fnkWosCFfka71HjoLcuP__TcXCeJVahO3hc5ThDcIowqRG4"/>
+</div>
+</article>
+<!-- Item 2 -->
+<article class="py-3.5 group flex items-start space-x-3.5">
+<div class="flex-1">
+<div class="kicker mb-1">BUSINESS</div>
+<h3 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                GM Robotics Automation Plan: 20% Boost Fuels Factory Shift by 2028
+              </h3>
+</div>
+<div class="w-24 aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Industrial robotics welding automotive frame" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY1IaycB60KqqflLEZ2B4YJ6cRiVx_aW40L3opvdgfWjCt0DunIOWSuX2G5x4tgpQsDqS6w-fpzC3AVPN4rbcyP-6ZG8yNbgipvZkI5k2aelbAA7LOjuxe_GQ_H6fWrFGq4x8PArq_JwxbP594JS1zXip4nZyKTtC0NQFvMGkS2Z4ywl4WwZc57Ax-Yr0WnMXTFRUTdNYANtpwWyEkcZHNuTq7EIuapx88Yxbb1rZfFQDacbc1R6PCL6OmIGEo4wRPNZLYWvU5pkY"/>
+</div>
+</article>
+<!-- Item 3 -->
+<article class="py-3.5 group flex items-start space-x-3.5">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                PS5 Update Required for GTA 6: Sony Issues Mandatory Firmware Before Launch
+              </h3>
+</div>
+<div class="w-24 aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Video gaming console controller" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbikZRDlXqQ9Mb4XgN2WNeJKtH3rvK7HZIq5NRSDmbcVxPxeEmqk5e8UOqpSEiDhOlH-4LTHTyy1f9WbDu9GGSeVpT6pS3EM9_fYmDtO0VvYNXwSVuDqZQzaqHexupeYpPTXLd4zZgmadJV1cP2Kw7fW2t75AA02CTRY24rcfZScEk5cI9FFxLrOWsvNK10sSiUBZbFkbsrj7qJffO5mGEqZQmB2al7Jtjloyxmw7O1OV5TBKW_gS8Iqr7n5CmjDVDPCRLpHgXtZo"/>
+</div>
+</article>
+<!-- Item 4 -->
+<article class="py-3.5 last:pb-0 group flex items-start space-x-3.5">
+<div class="flex-1">
+<div class="kicker mb-1">BUSINESS</div>
+<h3 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                LA Long Beach Port Strike Deadline Meets Rail Gridlock
+              </h3>
+</div>
+<div class="w-24 aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Cargo shipping cranes at seaport terminal" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTaoa6-Sfvw1TgV87TFQI03svR_uYAYlS9-VO0cbu6FqI_zD3rZpRGPt5nt05M3gzN_vcdYdwNa4LQWcJ6M7gFaiLeVM0ejLyKOrjCnHiG72w__ZfeWXimAwhXxo2MvtfPPNxc7VY4vcVkbFaKBpDuQC3AL-R7VG8y4yTYhV9xs0AE2o8PLGiXPRtHz857cc0emA6jrpaWghdDuJNeFVSIL7leo95VaLvdvezv34Zf9xpxOlBYALW9cJsEB7fpB22WSsjWL4huI9Y"/>
+</div>
+</article>
+</div>
+</aside>
+</section>
+<!-- 3) MAIN COLUMN + 320px RIGHT RAIL -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-8">
+<!-- Main column (8 cols) -->
+<section class="lg:col-span-8">
+<!-- Latest Section Header with Tabs -->
+<div class="section-header flex flex-col sm:flex-row sm:items-center sm:justify-between pb-1">
+<h2 class="section-title mb-2 sm:mb-0">Latest</h2>
+<div class="flex items-center space-x-5 text-xs font-semibold text-gray-600">
+<button class="text-black border-b-2 border-black pb-1">Latest</button>
+<button class="hover:text-black pb-1">Technology</button>
+<button class="hover:text-black pb-1">Business</button>
+<button class="hover:text-black pb-1">AI</button>
+</div>
+</div>
+<!-- Latest Story Rows (Text Left, 160px 3:2 Thumbnail Right) -->
+<div class="divide-y divide-[#dde0e4]">
+<!-- Story 1 -->
+<article class="py-5 first:pt-2 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">BUSINESS</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Tasty Chick'n LLC Bankruptcy: KFC Franchisee With 84 Restaurants Files Chapter 11
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 18, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Restaurant storefront commercial exterior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnplm5iWnrox96i6KeX4Uq2N6KqQNEqlbQ-INCq9tLfMV29WJpUmsCKuNQWvaTg34xZZXYsnsoqGwH9ndTPbsHs75yAhfEivgeNH47cAZsg6NWwcVJrmyPDOeFGJCFL-VQhjF8wuP8FjqQvjsNoPz3dCj-J5fS1_GrEo6K4tVDlsJy1pVj1DE2LCXLgb0IGS69_Wzz_1lHsnRRhvUKBd1TsYcD4XLH9Bq8NGKLpP0AsJhAoEw-70Befh9tTy4pfFFahBPzdvpEiKE"/>
+</div>
+</article>
+<!-- Story 2 -->
+<article class="py-5 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                NASA Curiosity Rover Investigates Mysterious Potato Chip-Shaped Rocks on Mars
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 18, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 overflow-hidden" style="background-color: #e9ebed;"></div>
+</article>
+<!-- Story 3 -->
+<article class="py-5 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Megaspeed Criminal Investigation: DOJ Reveals Nvidia Chip Probe Dating Back to 2024
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 17, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Semiconductor processor chip on circuit board" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqhYIUBxrd9E7wIUvpXJ6gBK4ux4OeNuYCIs85wBKBC9P2f2Oqes-O-lMeKVpWBYXpzWfq7SIDGEZ2qSwk5i3M-HNSGonhSt-Lqwxdkjr5NqwEYUpvlZxfgWUvUjZlo6A6jHyToBKIIDJYO6s7uw-8JUfpDSW_dK7V3kjtMbyQWIF6qL6TSw8RxyJ1h2x1ljfmk3OjUdOa3NajOA3vHXWrTlion6AcKy0vTzuKPpGaK3cKjtt0DZJsxRu-Lk_qwXrW0GsrU4uYFLI"/>
+</div>
+</article>
+<!-- Story 4 -->
+<article class="py-5 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                United Airlines Outage: Technology Failure Disrupts Departures Across the US as Flights Face Delays
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 17, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Commercial airplanes tarmac airport runway" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTcLY-gf6oeNr7AwP8T_IeQ-qVaT3-6vxY_OyF-rEFAGkgGjJ41aMbGf0cnZriNxzMfL5X1JJ2HKabEpVv5EtNJOkjsRJzppbaIKzLqz6usLPcov7fjoG_rbEdFgXU-E0p9h2i0rExxjGx8C1SopePV5vy62HdLM5ik3ZCvBMMpGQyWKrspLEnMy5Qt0CSZ7svimnsslJpnwltHn4IwGdOUeUu0yJpt9hqzF-kkXfgqNj5WAyi0ygddGIHbzzfXgVXSJ0-lvYld30"/>
+</div>
+</article>
+<!-- Story 5 -->
+<article class="py-5 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">TECHNOLOGY</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                FAA Ground Stop: How One Faulty Router Disrupted America's Air Travel Network
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 16, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 bg-gray-100 overflow-hidden">
+<img alt="Air traffic control tower radar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9xuyP0QTe4nEma3E7Nn3VH72dm1HlHbsOPq19qnin9zCzxM8nUwz6j8LEnn6fAyrBxr68w-t1ehm-e5krxeM_gxHB0uCiz7Cuz45msaaKm9UYDM64-GiZauK6aTTRAwJkVMfeBd_brbvzWl-mJKFvPQmgvRanKg7yrlmZ6yFZeGx9h5N98-mMA3hD4JAhiCn7coCNgvcp1uSaAAwAsT4YpKkk3ZdTc7hefHVE02FR8gMXdZ8HGCAhzvlARdmtzejXHbTdk34QBGw"/>
+</div>
+</article>
+<!-- Story 6 -->
+<article class="py-5 flex items-start justify-between space-x-6 group">
+<div class="flex-1">
+<div class="kicker mb-1">BUSINESS</div>
+<h3 class="headline text-lg text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Venezuelan Crude Oil: US Handles $12.26 Billion in Revenue as Global Energy Trade Shifts
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 16, 2026</div>
+</div>
+<div class="w-[160px] aspect-[3/2] shrink-0 overflow-hidden" style="background-color: #e9ebed;"></div>
+</article>
+</div>
+<!-- Artificial Intelligence Section (3 Cards in a row) -->
+<div class="mt-12">
+<div class="section-header">
+<h2 class="section-title">Artificial Intelligence</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- AI Card 1 -->
+<article class="group">
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-100 mb-3">
+<img alt="Computer microchip memory architecture concept" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5iS2Oyqlp6FylS_EoHVtYsPCsKu1xkRKoaV8SJWqhs9KVQdM8Ul138lV6YHJ5dFrATE6CSznARVdD-ay3DNuzX8x6iQ4LxX-BhCyPM87HvrvcZxAgl3xTY6zDJ14Minr3QMqKucMm-567DZrXX12xrqPeGlIqHFfg47HtBQKr1LglO-u8lFfQ_5ikqbWvlnw8d3BUZxQD0aWElGCHz6SSPIU9VW-RM5WkB-Aulkq5BJV-tXirTw1kWz69m-YAc5BjAiYofh-f7BE"/>
+</div>
+<h3 class="headline text-base text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Sam Altman RAM Comments Spark Debate Over Who Gets to Use the World's Memory
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Nov 3, 2026</div>
+</article>
+<!-- AI Card 2 -->
+<article class="group">
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-100 mb-3">
+<img alt="Virtual 3D digital matrix simulation" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9LgOm3VqS5NS9SN41AR8tf1yi5E7ciGJyix1N7opi9tLBgUvBNXVtFaJHYK4H2IvE4ICdbadLu9UMj5lBRTUATneBm9mG4OxwHL8uewsNY2uRUjtzUmoRAJKKm-G2tcElsxCnXSStvDx_r0p4gKGIBnW5iUf8uN-VyY79KabEZqng_LTvM7asEDLctnkBncXu_eDh4sPzMWNYROIDuPo35YgLPQFqtst_-GCAKLFP3DKXGcJaHD0Ics_kRksb8TGK1U2oPtHb0Ss"/>
+</div>
+<h3 class="headline text-base text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Google Genie 4: Google's New AI World Model Could Change How We Build Virtual Worlds
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Oct 28, 2026</div>
+</article>
+<!-- AI Card 3 -->
+<article class="group">
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-100 mb-3">
+<img alt="Autonomous AI software agent interface" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKcyysKutz2CSrV44WAsijvtC3rAZsOKVPwXWNB7C0RXuM8xofPcb1BTArfrR9VrK0LIeVxDoJknqhstdEU2_EKOdcEkzJIAV-wrIl7_xL3NsZCXGL_bRBIE7xka0DCrg8fvcT81GD17teJmgdcS_WAN2czW-wt_Dgz8TDHkhQmMqhJryVTjH4rShBakslms193OuOpwG4fzLG7eSEgt1rTA3nzCUUEEx1Zbyplv-ci5-_xPGjgnL2ZvdHhrTGFs63q-w8sGY7xwQ"/>
+</div>
+<h3 class="headline text-base text-gray-950 group-hover:text-brand leading-snug mb-2 cursor-pointer">
+                Claude Duet: Anthropic Launches a Proactive AI Agent to Rival Meta Muse and OpenAI Dots
+              </h3>
+<div class="text-xs text-gray-500 font-medium">Oct 22, 2026</div>
+</article>
+</div>
+</div>
+</section>
+<!-- 320px Right Rail (4 cols in 12-col grid is ~384px max, fixed content inside) -->
+<aside class="lg:col-span-4 lg:pl-6 lg:hairline-l">
+<div class="w-full">
+<!-- Most Read -->
+<div class="section-header">
+<h2 class="section-title">Most Read</h2>
+<div class="text-[11px] text-gray-500 normal-case font-normal mt-0.5 tracking-normal">
+              Sample order — ranking will come from site analytics
+            </div>
+</div>
+<ol class="divide-y divide-[#dde0e4] mb-10">
+<!-- 1 -->
+<li class="py-3 flex items-start space-x-3.5 group">
+<span class="text-2xl font-bold font-serif text-gray-300 group-hover:text-black leading-none w-5 shrink-0">1</span>
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                Apple Outage: iCloud, Apple Pay and App Store Hit by Major Service Disruption
+              </h4>
+</li>
+<!-- 2 -->
+<li class="py-3 flex items-start space-x-3.5 group">
+<span class="text-2xl font-bold font-serif text-gray-300 group-hover:text-black leading-none w-5 shrink-0">2</span>
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                FAA Ground Stop: How One Faulty Router Disrupted America's Air Travel Network
+              </h4>
+</li>
+<!-- 3 -->
+<li class="py-3 flex items-start space-x-3.5 group">
+<span class="text-2xl font-bold font-serif text-gray-300 group-hover:text-black leading-none w-5 shrink-0">3</span>
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                CPI Inflation Report: October Prices Rise 0.4% as Treasury Yields Jump and Wall Street Reacts
+              </h4>
+</li>
+<!-- 4 -->
+<li class="py-3 flex items-start space-x-3.5 group">
+<span class="text-2xl font-bold font-serif text-gray-300 group-hover:text-black leading-none w-5 shrink-0">4</span>
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                Stock Market Today: Futures Rebound After a $5 Trillion AI Selloff
+              </h4>
+</li>
+<!-- 5 -->
+<li class="py-3 flex items-start space-x-3.5 group">
+<span class="text-2xl font-bold font-serif text-gray-300 group-hover:text-black leading-none w-5 shrink-0">5</span>
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                Outback Steakhouse Closing Stores in 2026: Full List of 10 Locations as Major Franchisee Files Bankruptcy
+              </h4>
+</li>
+</ol>
+<!-- Business Mini-list -->
+<div class="section-header">
+<h2 class="section-title">Business</h2>
+</div>
+<div class="divide-y divide-[#dde0e4]">
+<article class="py-3.5 first:pt-0 group">
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                AirExplore Shuts Down: Slovak Airline Ceases Operations After 16 Years Amid Financial Crisis
+              </h4>
+</article>
+<article class="py-3.5 last:pb-0 group">
+<h4 class="headline text-sm font-semibold text-gray-900 group-hover:text-brand leading-snug cursor-pointer">
+                Mark Zuckerberg Net Worth: How the Meta CEO Built a $220 Billion Fortune
+              </h4>
+</article>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- 4) NEWSLETTER BAND (Full-width flat brand blue #0086D2, white text, no illustrations) -->
+<section class="w-full bg-[#0086D2] py-10 px-4 sm:px-6" id="newsletter">
+<div class="max-w-[1280px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="text-left">
+<h2 class="headline text-2xl sm:text-3xl text-white font-bold">
+          Technology and marketing news, once a week.
+        </h2>
+</div>
+<form class="flex w-full md:w-auto max-w-md items-center gap-0" onsubmit="event.preventDefault();">
+<input class="w-full md:w-72 px-4 py-2.5 bg-white text-gray-900 text-sm focus:outline-none border-0 placeholder-gray-500" placeholder="Enter your email" required="" type="email"/>
+<button class="bg-white text-[#0086D2] font-semibold text-sm px-6 py-2.5 border-l border-gray-200 hover:bg-gray-100 transition-colors uppercase tracking-wider" type="submit">
+          Subscribe
+        </button>
+</form>
+</div>
+</section>
+<!-- 5) WHITE PAPERS BAND (Dark near-black #0f1114 band) -->
+<section class="w-full bg-[#0f1114] text-white py-12 px-4 sm:px-6 hairline-b border-gray-800">
+<div class="max-w-[1280px] mx-auto">
+<!-- Section Title & Link -->
+<div class="flex items-center justify-between border-t-2 border-white pt-3 mb-8">
+<h2 class="text-base font-bold uppercase tracking-wider text-white">
+          Visionary Vault: White Papers
+        </h2>
+<a class="text-xs uppercase tracking-wider text-gray-400 hover:text-white font-medium flex items-center space-x-1" href="#">
+<span>View all white papers</span>
+<span>→</span>
+</a>
+</div>
+<!-- 4 Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="flex flex-col justify-between border border-gray-800 p-4 bg-[#14181d]">
+<div>
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-900 mb-3">
+<img alt="Modern automated manufacturing line machinery" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG0bHYrehAV1fWPbVO25aCcvgs5m4-kEUlgK23XecP7gged9HSSaALErishLoB4N0lvbSgndRR602XyA-HUe3kvzziX-7vtZjV4r7gRajWMJ_wmQvs55p1eR-9ywzjwe9IV5jjE-Ecz_XFZjETmz0vILGssKsbPhNZPOmWkxhyANSqJbTWpyMpGwfYvfhvrKdeV3JBSsNKOkClCToocQKMYYVX6jb7wkbHJ4BGnJf_Wp56daZi5HAQTOH7yqafLOlytGNnAypvS1s"/>
+</div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">ODOO</div>
+<h3 class="headline text-sm text-white font-bold leading-snug mb-4">
+              Disconnected Systems Are Costing You More Than You Think: The Operations Health Check for Canadian Manufacturers
+            </h3>
+</div>
+<button class="w-full py-2 text-xs font-semibold text-white border border-gray-600 hover:border-white transition-colors uppercase tracking-wider">
+            Get the white paper
+          </button>
+</div>
+<!-- Card 2 -->
+<div class="flex flex-col justify-between border border-gray-800 p-4 bg-[#14181d]">
+<div>
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-900 mb-3">
+<img alt="Laboratory confocal microscope optics equipment" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoSRBBHvjOb_Jg5IewujdD7MeX0Fa54onU3McXQn_GHwdnGoCI50QIlZA3iiQBPam62ub7wKLaCjW3PiXfwKs7W5Xare8h_UsfZmhdWT07HR33TtNzT3tC05syEDddwBGN9IHgRpqmknuGauG0mp3cAmLLqx_2PrgZO3il1guHAk035h-0d9CMFxOoqqVoRHkojrSkOEtGZ3fNMtCuZhweuZlGwVAW9rST9G-g5rdq7a8a93qKwNyssucHNJO2f9t3NZxhv9fuBe8"/>
+</div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">LEICA MICROSYSTEMS</div>
+<h3 class="headline text-sm text-white font-bold leading-snug mb-4">
+              Buying Smart, Not Just Buying Big: Future-Proof Your Confocal Microscopy Platform Investment
+            </h3>
+</div>
+<button class="w-full py-2 text-xs font-semibold text-white border border-gray-600 hover:border-white transition-colors uppercase tracking-wider">
+            Get the white paper
+          </button>
+</div>
+<!-- Card 3 -->
+<div class="flex flex-col justify-between border border-gray-800 p-4 bg-[#14181d]">
+<div>
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-900 mb-3">
+<img alt="Logistics warehouse transportation hub freight distribution" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnp5MGxYYYLgAb0qIRG79BbigE33sY2B-YDbqiZ8RLEB7UlhXKfTl49Lc6BmGvIVFmcO3_-AbYaqCpdT_cr0x3RWDFh-v-u7Dz68Rw4Q_LwNcregk9j_PFCSW3cMzm7I-yJM6kYxufsg9Gb7emQ-W1fUeThagMohuePaieDRw6rjb01I37QI3hKm7vdmYjK1TgsjTCMdeqC4gS7aOrY0yAMjOx9tKHkhVOfLD3dXVQaW-zKaT306Xl23K4znLitb0Twj7BCvLi9Qc"/>
+</div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">ORTEC</div>
+<h3 class="headline text-sm text-white font-bold leading-snug mb-4">
+              From 85% to 88% OTIF — and Climbing: How ORTEC Supports a Scalable National Supply Chain
+            </h3>
+</div>
+<button class="w-full py-2 text-xs font-semibold text-white border border-gray-600 hover:border-white transition-colors uppercase tracking-wider">
+            Get the white paper
+          </button>
+</div>
+<!-- Card 4 -->
+<div class="flex flex-col justify-between border border-gray-800 p-4 bg-[#14181d]">
+<div>
+<div class="aspect-[3/2] w-full overflow-hidden bg-gray-900 mb-3">
+<img alt="High performance automotive electronic components engineering" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxkpaL7cdAjdN1oOrBN-jpXd_x_z7a-WvC3JGhiapyEQ95l0-M7AqccCBrDnoKdonnDCtwW3OsXpo5zXAPAI01qPKwh0FfokW5HXLxYL72gmeqnecnnWWHyIrqmkENF6kZxvgM10xbx9LL5gw4BobIcjJkCqpLriB3-VY80u1P-z_OXjST7_mjPyDwMIFbQkv97Zy2_PHkXdkN7uZ3l9y9KfGkLPjngQHiJcqiQmyTrbVlBW8o5p4ubtwwycFW-8voA4aML9dIb1I"/>
+</div>
+<div class="text-[11px] font-bold uppercase tracking-wider text-gray-400 mb-1.5">ANSYS</div>
+<h3 class="headline text-sm text-white font-bold leading-snug mb-4">
+              Compliance Can't Wait Until Testing: Overcoming Automotive EMI/EMC Complexity
+            </h3>
+</div>
+<button class="w-full py-2 text-xs font-semibold text-white border border-gray-600 hover:border-white transition-colors uppercase tracking-wider">
+            Get the white paper
+          </button>
+</div>
+</div>
+</div>
+</section>
+<!-- 6) FOOTER (Near-black #0f1114, light text) -->
+<footer class="w-full bg-[#0f1114] text-gray-400 pt-14 pb-10 px-4 sm:px-6">
+<div class="max-w-[1280px] mx-auto">
+<!-- Top footer columns -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 hairline-b border-gray-800">
+<!-- Brand column (4 cols) -->
+<div class="md:col-span-4">
+<!-- Logo on white plate (4px radius, 3px 8px padding) -->
+<div class="inline-block bg-white footer-logo-plate mb-4"><span style="font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 800; color: #0086D2; line-height: 1.1; margin: 0; display: block;">The Tech Marketer</span></div>
+<p class="text-sm text-gray-300 font-normal leading-relaxed max-w-sm">
+            Bridging worlds. Your ally in digital excellence.
+          </p>
+</div>
+<!-- Links columns (8 cols) -->
+<div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-8">
+<!-- Column 1: Work with us -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Work with us
+            </h4>
+<ul class="space-y-2.5 text-xs text-gray-300">
+<li><a class="hover:text-white transition-colors" href="#">Advertise With Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Newsletters</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Partnerships</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Brand Collaborations</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Press Enquiries</a></li>
+</ul>
+</div>
+<!-- Column 2: Topics -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Topics
+            </h4>
+<ul class="space-y-2.5 text-xs text-gray-300">
+<li><a class="hover:text-white transition-colors" href="#">Artificial Intelligence</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Technology</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Business</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Politics</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Marketing</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Science</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Sports</a></li>
+<li><a class="hover:text-white transition-colors" href="#">White Paper</a></li>
+</ul>
+</div>
+<!-- Column 3: Company -->
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-white mb-4">
+              Company
+            </h4>
+<ul class="space-y-2.5 text-xs text-gray-300">
+<li><a class="hover:text-white transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Affiliate Disclaimer</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Legal</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom line -->
+<div class="pt-8 text-xs text-gray-500 flex flex-col sm:flex-row items-center justify-between gap-4">
+<div>
+          © 2026 The Tech Marketer. All rights reserved.
+        </div>
+</div>
+</div>
+</footer>
+</body>
+</html>
