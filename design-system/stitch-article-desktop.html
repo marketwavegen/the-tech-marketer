@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={theme:{extend:{colors:{page:"#ffffff",surface:"#f4f5f6","text-main":"#101214",muted:"#5a626c",hairline:"#dde0e4","action-blue":"#0070BA","brand-blue":"#0086D2",lime:"#DEEA36","footer-bg":"#0f1114"},fontFamily:{headline:["'Source Serif 4'","serif"],body:["'Libre Franklin'","sans-serif"]}}}};</script></head><body class="bg-page font-body text-text-main"><header class="fixed top-0 w-full z-50 bg-page"><div class="w-full border-b border-hairline bg-page"><div class="max-w-7xl mx-auto px-6 lg:px-12 h-9 flex items-center justify-between text-[11px] text-muted font-medium"><div class="tracking-normal text-text-main">Thursday, November 19, 2026</div><div class="flex items-center gap-6"><a class="text-muted hover:text-action-blue transition-colors" data-path="newsletter" href="#">Newsletter</a><button aria-label="Search" class="flex items-center text-muted hover:text-action-blue transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">search</span></button></div></div></div><div class="w-full bg-page"><div class="max-w-7xl mx-auto px-6 lg:px-12 h-16 flex flex-col justify-center"><a class="inline-block leading-none" data-path="home" href="#"><span class="font-headline font-[800] text-[28px] tracking-tight text-brand-blue leading-none block">The Tech Marketer</span></a><span class="text-[11px] text-text-main mt-1 block tracking-tight font-normal">Bridging worlds. Your ally in digital excellence.</span></div></div><div class="w-full border-b border-hairline bg-page"><div class="max-w-7xl mx-auto px-6 lg:px-12 h-11 flex items-center justify-between"><nav class="flex items-center gap-8 h-full" data-active-classes="text-action-blue font-bold border-b-2 border-action-blue"><a aria-current="page" class="h-full inline-flex items-center transition-colors text-action-blue font-bold border-b-2 border-action-blue" data-path="home" href="#">Home</a><a class="h-full inline-flex items-center text-[13px] font-medium text-text-main hover:text-action-blue transition-colors" data-path="technology" href="#">Technology</a><div class="relative group h-full inline-flex items-center"><a class="inline-flex items-center gap-1 text-[13px] font-medium text-text-main group-hover:text-action-blue transition-colors" data-path="entertainment" href="#"><span>Entertainment</span><span class="material-symbols-outlined text-[16px] text-muted group-hover:text-action-blue">expand_more</span></a><div class="hidden group-hover:block absolute left-0 top-full bg-page border border-hairline min-w-[140px] py-1 shadow-lg z-50"><a class="block px-4 py-2 text-[12px] text-text-main hover:bg-surface hover:text-action-blue" data-path="entertainment-memes" href="#">Memes</a><a class="block px-4 py-2 text-[12px] text-text-main hover:bg-surface hover:text-action-blue" data-path="entertainment-quiz" href="#">Quiz</a></div></div><a class="h-full inline-flex items-center text-[13px] font-medium text-text-main hover:text-action-blue transition-colors" data-path="marketing" href="#">Marketing</a><a class="h-full inline-flex items-center text-[13px] font-medium text-text-main hover:text-action-blue transition-colors" data-path="politics" href="#">Politics</a><div class="relative group h-full inline-flex items-center"><a class="inline-flex items-center gap-1 text-[13px] font-medium text-text-main group-hover:text-action-blue transition-colors" data-path="visionary-vault" href="#"><span>Visionary Vault</span><span class="material-symbols-outlined text-[16px] text-muted group-hover:text-action-blue">expand_more</span></a><div class="hidden group-hover:block absolute left-0 top-full bg-page border border-hairline min-w-[140px] py-1 shadow-lg z-50"><a class="block px-4 py-2 text-[12px] text-text-main hover:bg-surface hover:text-action-blue" data-path="visionary-vault-whitepaper" href="#">Whitepaper</a></div></div></nav><div class="flex items-center"></div></div></div></header><main class="w-full pt-[144px] bg-page min-h-screen"><div class="flex flex-col w-full">
+<!-- Article Main Layout Container -->
+<div class="max-w-7xl mx-auto px-6 lg:px-12 py-8 w-full">
+<!-- Top Meta: Breadcrumb & Primary Kicker -->
+<div class="mb-4">
+<nav aria-label="Breadcrumb" class="flex items-center gap-1.5 text-[13px] text-muted font-body">
+<a class="hover:text-action-blue transition-colors" href="#">Home</a>
+<span class="text-hairline">/</span>
+<a class="hover:text-action-blue transition-colors" href="#">Business</a>
+</nav>
+<div class="mt-3">
+<span class="text-[12px] font-bold uppercase tracking-wider text-action-blue font-body">BUSINESS</span>
+</div>
+</div>
+<!-- Editorial Header Grid & Layout -->
+<div class="flex flex-col lg:flex-row gap-[60px] items-start w-full relative">
+<!-- Primary Article Column (680px target) -->
+<article class="w-full lg:w-[680px] lg:min-w-[680px] flex-shrink-0">
+<!-- Main Headline -->
+<h1 class="font-headline font-bold text-[40px] leading-[44px] text-text-main tracking-tight">
+          Rising Transportation Costs Are Reshaping US Supply Chains
+        </h1>
+<!-- Dek -->
+<p class="font-headline text-[21px] leading-[1.4] text-muted mt-4">
+          Record diesel prices are pushing freight from trucks to rail, while the Pentagon spends billions stockpiling critical minerals.
+        </p>
+<!-- Byline & Social Actions -->
+<div class="flex items-center justify-between py-4 my-6 border-y border-hairline font-body text-[13px]">
+<div class="flex items-center gap-2 text-text-main">
+<span class="font-semibold">By The Tech Marketer</span>
+<span class="text-hairline">·</span>
+<span class="text-muted">Nov 18, 2026</span>
+</div>
+<!-- Share Actions (SVG Outlines) -->
+<div class="flex items-center gap-4 text-muted">
+<button aria-label="Copy article link" class="hover:text-action-blue transition-colors flex items-center" type="button">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<button aria-label="Share on X" class="hover:text-action-blue transition-colors flex items-center" type="button">
+<svg class="w-3.5 h-3.5" fill="currentColor" viewbox="0 0 24 24">
+<path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+</svg>
+</button>
+<button aria-label="Share on LinkedIn" class="hover:text-action-blue transition-colors flex items-center" type="button">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24">
+<path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- Featured Media -->
+<figure class="mb-8">
+<div class="w-full aspect-[3/2] bg-surface overflow-hidden">
+<img alt="Rail freight yard operations with diesel cargo locomotives" class="w-full h-full object-cover rounded-none" src="https://lh3.googleusercontent.com/aida/ALJJyrCEyvP6hoBe_ydcbDzL7y8xuD9YtFox92lMnzl82Wsvyrt909S3a_hmL-azhqngbouwJx1w368AXun1brKABT-BO8ShN2Szr4oE--BgEbsRGabtyjre_RNxz1qnCrXrvT_o_nLcelwBuA92RtOxP6pv53gJY7bmKmZ85lefYt6jnd6kCdIU8VCVDpPA8Yo3-FuDfzVG5Le5otSOuLSxpvulGYrq0_juqya7ZTuWEb5j8jOh_1_2oU5aaz0"/>
+</div>
+<figcaption class="mt-2.5 text-[13px] text-muted font-body leading-normal">
+            Rail freight yard. Railroads are winning back long-haul freight as diesel costs climb.
+          </figcaption>
+</figure>
+<!-- Key Takeaways Box -->
+<div class="bg-[#e6f3fb] border border-[#bfe0f7] p-6 mb-8 rounded-none">
+<span class="block font-body font-bold text-[14px] uppercase tracking-wider text-action-blue mb-3">
+            Key Takeaways
+          </span>
+<ul class="space-y-2.5 text-[15px] leading-relaxed text-text-main font-body list-disc pl-5 marker:text-action-blue">
+<li>Record diesel prices are pushing long-haul freight from trucks to rail.</li>
+<li>The Defense Logistics Agency committed $2 billion in fiscal 2026 to critical minerals and has requested $18 billion for fiscal 2027.</li>
+<li>Freight mode, fuel hedging and mineral sourcing now have to be planned together.</li>
+</ul>
+</div>
+<!-- Editorial Content Flow -->
+<div class="space-y-6 font-headline text-[19px] leading-[31px] text-text-main">
+<p>
+            Rising transportation costs are forcing American manufacturers and shippers into decisions that were unthinkable just two years ago, from abandoning long-haul trucking for rail to watching the Pentagon spend billions stockpiling raw materials.
+          </p>
+<section class="scroll-mt-44" id="latest-update">
+<h2 class="font-headline font-bold text-[24px] text-text-main mt-8 mb-4">
+              Latest update
+            </h2>
+<p>
+              Diesel prices sit at the center of the story. Record fuel prices are pushing freight off U.S. roads, and railroads are the clearest beneficiary of that shift.
+            </p>
+</section>
+<!-- Pull Quote -->
+<blockquote class="my-8 pl-5 border-l-2 border-brand-blue italic text-[28px] leading-snug font-headline text-text-main">
+            “Cost pressure is no longer a single-lever problem.”
+          </blockquote>
+<section class="scroll-mt-44" id="minerals-side">
+<h2 class="font-headline font-bold text-[24px] text-text-main mt-8 mb-4">
+              The minerals side of the equation
+            </h2>
+<p>
+              The Defense Logistics Agency announced on November 6 that it had committed $2 billion to acquiring critical minerals for the National Defense Stockpile.
+            </p>
+</section>
+<section class="scroll-mt-44" id="why-two-stories">
+<h2 class="font-headline font-bold text-[24px] text-text-main mt-8 mb-4">
+              Why these two stories belong together
+            </h2>
+<p>Freight economics and mineral stockpiling look like unrelated stories until you follow the money through a factory's cost structure. A manufacturer facing rising transportation costs for moving finished goods is often the same manufacturer facing rising input costs.</p>
+</section>
+<section class="scroll-mt-44" id="broader-implications">
+<h2 class="font-headline font-bold text-[24px] text-text-main mt-8 mb-4">
+              Broader implications
+            </h2>
+<p>For supply chain and logistics teams, the practical takeaway is that cost pressure is no longer a single-lever problem. Freight mode decisions, fuel hedging, and mineral sourcing now have to be planned together rather than managed by separate departments.</p>
+</section>
+</div>
+<!-- Section: FAQ -->
+<section class="mt-14 scroll-mt-44" id="faq-section">
+<div class="h-[2px] w-full bg-text-main mb-6"></div>
+<h3 class="font-body font-bold text-[20px] uppercase tracking-wide text-text-main mb-6">
+            FAQ
+          </h3>
+<div class="divide-y divide-hairline border-b border-hairline font-body" id="faq-accordion">
+<!-- Accordion Item 1 (Open by default) -->
+<div class="faq-item py-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left group" type="button">
+<span class="text-[16px] font-semibold text-text-main group-hover:text-action-blue transition-colors">Why are transportation costs rising in 2026?</span>
+<span class="material-symbols-outlined text-[20px] text-muted transition-transform duration-200 rotate-180 faq-icon">expand_more</span>
+</button>
+<div class="faq-content pt-3 text-[15px] leading-relaxed text-muted font-body">
+                A combination of record diesel prices, tightened trucking capacity, and new regulatory enforcement has pushed freight rates higher, prompting many shippers to shift freight from trucks to rail.
+              </div>
+</div>
+<!-- Accordion Item 2 -->
+<div class="faq-item py-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left group" type="button">
+<span class="text-[16px] font-semibold text-text-main group-hover:text-action-blue transition-colors">Are railroads gaining business because of rising transportation costs?</span>
+<span class="material-symbols-outlined text-[20px] text-muted transition-transform duration-200 faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 text-[15px] leading-relaxed text-muted font-body">Yes. Railroads are winning back long-haul freight from trucking as diesel costs climb, since rail remains significantly cheaper per ton to move goods across long distances.</div>
+</div>
+<!-- Accordion Item 3 -->
+<div class="faq-item py-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left group" type="button">
+<span class="text-[16px] font-semibold text-text-main group-hover:text-action-blue transition-colors">What is the Defense Logistics Agency's $2 billion stockpile for?</span>
+<span class="material-symbols-outlined text-[20px] text-muted transition-transform duration-200 faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 text-[15px] leading-relaxed text-muted font-body">The DLA committed $2 billion in fiscal 2026 to buy critical minerals like tungsten, cobalt, and rare earths for the National Defense Stockpile, a reserve meant to cover shortfalls during national emergencies.</div>
+</div>
+<!-- Accordion Item 4 -->
+<div class="faq-item py-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left group" type="button">
+<span class="text-[16px] font-semibold text-text-main group-hover:text-action-blue transition-colors">How is the US addressing its rare earth and critical mineral dependency?</span>
+<span class="material-symbols-outlined text-[20px] text-muted transition-transform duration-200 faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 text-[15px] leading-relaxed text-muted font-body">Through stockpile contracts that act as demand signals to domestic suppliers, alongside a new commercial reserve called Project Vault, though officials acknowledge rebuilding domestic mineral supply will take years.</div>
+</div>
+<!-- Accordion Item 5 -->
+<div class="faq-item py-4">
+<button class="faq-toggle w-full flex items-center justify-between text-left group" type="button">
+<span class="text-[16px] font-semibold text-text-main group-hover:text-action-blue transition-colors">Will rising transportation costs and mineral shortages affect manufacturers long term?</span>
+<span class="material-symbols-outlined text-[20px] text-muted transition-transform duration-200 faq-icon">expand_more</span>
+</button>
+<div class="faq-content hidden pt-3 text-[15px] leading-relaxed text-muted font-body">Both pressures are expected to persist for different reasons. Freight costs may ease if fuel prices drop, but mineral supply gaps require years of domestic investment to resolve.</div>
+</div>
+</div>
+</section>
+<!-- Sources and References -->
+<section class="mt-10 pt-6 border-t border-hairline font-body">
+<h4 class="text-[12px] font-bold uppercase tracking-wider text-muted mb-2">Sources and References</h4>
+<ul class="space-y-1 text-[15px] text-text-main font-body">
+<li>FreightWaves</li>
+<li>Detroit News</li>
+<li>Northern Miner</li>
+<li>Fortune</li>
+</ul>
+</section>
+<!-- Author Meta Box -->
+<div class="mt-10 py-5 border-y border-hairline flex items-center gap-4 font-body">
+<div class="w-12 h-12 rounded-full bg-[#e9ebed] flex-shrink-0 flex items-center justify-center text-muted">
+<span class="material-symbols-outlined text-[26px]">person</span>
+</div>
+<div>
+<div class="text-[16px] font-bold text-text-main leading-tight">The Tech Marketer</div>
+<div class="text-[13px] text-muted mt-0.5">Named author bios coming soon</div>
+</div>
+</div>
+<!-- Newsletter Subscription Box -->
+<div class="mt-10 bg-surface p-8 rounded-none border border-hairline">
+<h4 class="font-headline font-bold text-[20px] text-text-main mb-2">
+            Technology and marketing news, once a week.
+          </h4>
+<form class="flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault();">
+<input class="flex-1 bg-page border border-hairline rounded-[4px] px-3.5 py-2.5 text-[14px] font-body text-text-main placeholder-muted focus:outline-none focus:border-action-blue" placeholder="Enter your email" required="" type="email"/>
+<button class="bg-action-blue text-page text-[14px] font-semibold px-6 py-2.5 rounded-[4px] hover:bg-[#005a96] transition-colors whitespace-nowrap font-body" type="submit">
+              Subscribe
+            </button>
+</form>
+</div>
+</article>
+<!-- Sticky Right Rail (300px width) -->
+<aside class="w-full lg:w-[300px] lg:min-w-[300px] flex-shrink-0 lg:sticky lg:top-6 self-start space-y-10 font-body">
+<!-- Table of Contents -->
+<div>
+<h3 class="text-[12px] font-bold uppercase tracking-wider text-muted mb-4 font-body">
+            IN THIS ARTICLE
+          </h3>
+<nav class="space-y-1 text-[13px]">
+<a class="toc-link block py-1.5 pl-3 border-l-2 border-action-blue font-semibold text-text-main hover:text-action-blue transition-colors" href="#latest-update">
+              Latest update
+            </a>
+<a class="toc-link block py-1.5 pl-3 border-l-2 border-transparent text-muted hover:text-action-blue transition-colors" href="#minerals-side">
+              The minerals side of the equation
+            </a>
+<a class="toc-link block py-1.5 pl-3 border-l-2 border-transparent text-muted hover:text-action-blue transition-colors" href="#why-two-stories">
+              Why these two stories belong together
+            </a>
+<a class="toc-link block py-1.5 pl-3 border-l-2 border-transparent text-muted hover:text-action-blue transition-colors" href="#broader-implications">
+              Broader implications
+            </a>
+<a class="toc-link block py-1.5 pl-3 border-l-2 border-transparent text-muted hover:text-action-blue transition-colors" href="#faq-section">
+              FAQ
+            </a>
+</nav>
+</div>
+<!-- Most Read List -->
+<div>
+<div class="h-[2px] w-full bg-text-main mb-3"></div>
+<h3 class="font-body font-bold text-[14px] uppercase tracking-wide text-text-main">
+            MOST READ
+          </h3>
+<p class="text-[11px] text-muted mt-1 mb-5">
+            Sample order — ranking will come from site analytics
+          </p>
+<ol class="space-y-4">
+<li class="flex items-start gap-3.5">
+<span class="font-body font-bold text-[20px] leading-none text-[#8e959f] w-4 text-right flex-shrink-0">1</span>
+<a class="font-headline font-semibold text-[14px] leading-snug text-text-main hover:text-action-blue transition-colors" href="#">
+                Apple Outage: iCloud, Apple Pay and App Store Hit by Major Service Disruption
+              </a>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="font-body font-bold text-[20px] leading-none text-[#8e959f] w-4 text-right flex-shrink-0">2</span>
+<a class="font-headline font-semibold text-[14px] leading-snug text-text-main hover:text-action-blue transition-colors" href="#">
+                FAA Ground Stop: How One Faulty Router Disrupted America's Air Travel Network
+              </a>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="font-body font-bold text-[20px] leading-none text-[#8e959f] w-4 text-right flex-shrink-0">3</span>
+<a class="font-headline font-semibold text-[14px] leading-snug text-text-main hover:text-action-blue transition-colors" href="#">
+                CPI Inflation Report: October Prices Rise 0.4% as Treasury Yields Jump and Wall Street Reacts
+              </a>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="font-body font-bold text-[20px] leading-none text-[#8e959f] w-4 text-right flex-shrink-0">4</span>
+<a class="font-headline font-semibold text-[14px] leading-snug text-text-main hover:text-action-blue transition-colors" href="#">
+                Stock Market Today: Futures Rebound After a $5 Trillion AI Selloff
+              </a>
+</li>
+<li class="flex items-start gap-3.5">
+<span class="font-body font-bold text-[20px] leading-none text-[#8e959f] w-4 text-right flex-shrink-0">5</span>
+<a class="font-headline font-semibold text-[14px] leading-snug text-text-main hover:text-action-blue transition-colors" href="#">
+                Outback Steakhouse Closing Stores in 2026: Full List of 10 Locations as Major Franchisee Files Bankruptcy
+              </a>
+</li>
+</ol>
+</div>
+</aside>
+</div>
+<!-- Related Stories Full-Width Section -->
+<section class="mt-20 pt-12 border-t border-hairline w-full">
+<div class="h-[2px] w-full bg-text-main mb-6"></div>
+<h2 class="font-body font-bold text-[20px] uppercase tracking-wide text-text-main mb-8">
+        Related Stories
+      </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Related 1 -->
+<article class="flex flex-col group">
+<a class="block aspect-[3/2] w-full bg-surface overflow-hidden mb-4" href="#">
+<img alt="Container shipping terminals and port cranes" class="w-full h-full object-cover rounded-none transition-transform duration-300 group-hover:scale-[1.02]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpEXAx5uhYCRJdO6WSjjTIEbmvzZUm_IjbgUi1ggr6pv8Q80LkG6jRn7Zkdn0s2qlyfB58QSg1bjFvnsaY6iXhDY9uaaP7TIoo_dcPN2zqumcZwBScG4Bs-vhy0Y6ozzvuVxNaeUXg7vPzfoTFFQ24iqFwdryMGS2Y7wZWReNAkS4o8xPNFFrt4OisKU_DziM5_f2qzuVsGr_ijr5edLSGeF5KMZgw4qfYcssS9CK4mnNJEpLz53Qf7Hb_1zvnkW8w_IgFXvM0LE4"/>
+</a>
+<span class="text-[12px] font-bold uppercase tracking-wider text-action-blue font-body mb-2">
+            BUSINESS
+          </span>
+<h3 class="font-headline font-bold text-[18px] leading-snug text-text-main group-hover:text-action-blue transition-colors">
+<a href="#">LA Long Beach Port Strike Deadline Meets Rail Gridlock</a>
+</h3>
+<span class="mt-3 text-[12px] text-muted font-body">Nov 18, 2026</span>
+</article>
+<!-- Related 2 -->
+<article class="flex flex-col group">
+<a class="block aspect-[3/2] w-full bg-surface overflow-hidden mb-4" href="#">
+<img alt="Automated industrial robotics along an automotive assembly line" class="w-full h-full object-cover rounded-none transition-transform duration-300 group-hover:scale-[1.02]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzq7KepxS5maxpTj6Wm4ZMTkhLtCgnhuS_nV2zbNu42dsTWdb29n0pFUAZfCTBXx90PDWNVHJa_W-gKHEG3PNhkKEm-I7n5bYrkqV6rDGGnWIb3McEzPwBB2os7YpqIcuNI9A6VIOPlALTak9eO4YZZH7f_2rNgQgJyGTWCZK14LkSE4ZuuBU_4eKTXjcUpvQv6QucR1UZGSW3adPFcllmiaf7NKUHt7t8A2_8zj4cDOuJqYtNovF14ASWocyrLDJj0zFoZPua_Zw"/>
+</a>
+<span class="text-[12px] font-bold uppercase tracking-wider text-action-blue font-body mb-2">
+            BUSINESS
+          </span>
+<h3 class="font-headline font-bold text-[18px] leading-snug text-text-main group-hover:text-action-blue transition-colors">
+<a href="#">GM Robotics Automation Plan: 20% Boost Fuels Factory Shift by 2028</a>
+</h3>
+<span class="mt-3 text-[12px] text-muted font-body">Nov 18, 2026</span>
+</article>
+<!-- Related 3 -->
+<article class="flex flex-col group">
+<a class="block aspect-[3/2] w-full bg-surface overflow-hidden mb-4" href="#">
+<img alt="Exterior view of commercial fast food franchise restaurant" class="w-full h-full object-cover rounded-none transition-transform duration-300 group-hover:scale-[1.02]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5iGt8lqsF0ZtEVl8oCKqYMJg7RyuCd8bllR4RtajBDmM2DwPC5XwHQlSvbmSQ-fQAoKxszNr-ybecq_YyhIbj42hpj4sxNpweadXPVi-6RUQSgStMeLK1xpJdHnDJ8lVh0bpf7B-gAd0udBmIrDTcSxaVvIzAxoQ6jbeExNzJwrFcFt2qUQzGfd8xNkqcvtPyTkX_GovbX1SZT6Il3DnM3qc5OYbG4Y6dud1dhXjMpj0uxgIcRY-PnS5-DWVqo7ADCa1jYeZHltc"/>
+</a>
+<span class="text-[12px] font-bold uppercase tracking-wider text-action-blue font-body mb-2">
+            BUSINESS
+          </span>
+<h3 class="font-headline font-bold text-[18px] leading-snug text-text-main group-hover:text-action-blue transition-colors">
+<a href="#">Tasty Chick'n LLC Bankruptcy: KFC Franchisee With 84 Restaurants Files Chapter 11</a>
+</h3>
+<span class="mt-3 text-[12px] text-muted font-body">Nov 18, 2026</span>
+</article>
+</div>
+</section>
+</div>
+<!-- Micro-Interactions Script for FAQ and Scrollspy -->
+<script>
+    document.querySelectorAll('.faq-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('.faq-icon');
+        const isOpen = !content.classList.contains('hidden');
+
+        if (isOpen) {
+          content.classList.add('hidden');
+          icon.classList.remove('rotate-180');
+        } else {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-180');
+        }
+      });
+    });
+
+    const tocLinks = document.querySelectorAll('.toc-link');
+    const sections = Array.from(tocLinks).map(link => {
+      const id = link.getAttribute('href').substring(1);
+      return document.getElementById(id);
+    }).filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      let currentSection = sections[0];
+      const scrollPos = window.scrollY + 200;
+
+      sections.forEach(section => {
+        if (section.offsetTop <= scrollPos) {
+          currentSection = section;
+        }
+      });
+
+      if (currentSection) {
+        tocLinks.forEach(link => {
+          const match = link.getAttribute('href') === '#' + currentSection.id;
+          if (match) {
+            link.classList.remove('border-transparent', 'text-muted');
+            link.classList.add('border-action-blue', 'font-semibold', 'text-text-main');
+          } else {
+            link.classList.add('border-transparent', 'text-muted');
+            link.classList.remove('border-action-blue', 'font-semibold', 'text-text-main');
+          }
+        });
+      }
+    });
+  </script>
+</div></main><footer class="w-full bg-footer-bg text-muted border-t border-hairline"><div class="max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-12"><div class="grid grid-cols-1 md:grid-cols-4 gap-12 pb-14 border-b border-[#25282d]"><div class="space-y-4"><div class="inline-block bg-page px-2 py-[3px] rounded-[4px]"><span class="font-headline font-[800] text-[22px] tracking-tight text-brand-blue leading-none">The Tech Marketer</span></div><p class="text-[12px] text-muted leading-relaxed">Bridging worlds. Your ally in digital excellence.</p></div><div><h4 class="text-[11px] font-bold tracking-wider text-page uppercase mb-5">WORK WITH US</h4><ul class="space-y-3 text-[13px]"><li><a class="hover:text-page transition-colors" data-path="advertise-with-us" href="#">Advertise With Us</a></li><li><a class="hover:text-page transition-colors" data-path="newsletters" href="#">Newsletters</a></li><li><a class="hover:text-page transition-colors" data-path="partnerships" href="#">Partnerships</a></li><li><a class="hover:text-page transition-colors" data-path="brand-collaborations" href="#">Brand Collaborations</a></li><li><a class="hover:text-page transition-colors" data-path="press-enquiries" href="#">Press Enquiries</a></li></ul></div><div><h4 class="text-[11px] font-bold tracking-wider text-page uppercase mb-5">TOPICS</h4><ul class="space-y-3 text-[13px]"><li><a class="hover:text-page transition-colors" data-path="artificial-intelligence" href="#">Artificial Intelligence</a></li><li><a class="hover:text-page transition-colors" data-path="technology" href="#">Technology</a></li><li><a class="hover:text-page transition-colors" data-path="business" href="#">Business</a></li><li><a class="hover:text-page transition-colors" data-path="politics" href="#">Politics</a></li><li><a class="hover:text-page transition-colors" data-path="marketing" href="#">Marketing</a></li><li><a class="hover:text-page transition-colors" data-path="science" href="#">Science</a></li><li><a class="hover:text-page transition-colors" data-path="sports" href="#">Sports</a></li><li><a class="hover:text-page transition-colors" data-path="white-paper" href="#">White Paper</a></li></ul></div><div><h4 class="text-[11px] font-bold tracking-wider text-page uppercase mb-5">COMPANY</h4><ul class="space-y-3 text-[13px]"><li><a class="hover:text-page transition-colors" data-path="about-us" href="#">About Us</a></li><li><a class="hover:text-page transition-colors" data-path="contact-us" href="#">Contact Us</a></li><li><a class="hover:text-page transition-colors" data-path="privacy-policy" href="#">Privacy Policy</a></li><li><a class="hover:text-page transition-colors" data-path="affiliate-disclaimer" href="#">Affiliate Disclaimer</a></li><li><a class="hover:text-page transition-colors" data-path="legal" href="#">Legal</a></li></ul></div></div><div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-[12px] text-muted"><p>© 2026 The Tech Marketer. All rights reserved.</p></div></div></footer></body></html>
