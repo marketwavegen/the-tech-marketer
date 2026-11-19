@@ -1,4 +1,4 @@
-// HANDOFF (2026-11-19): PROTOTYPE ONLY: appends leads to ttm-web/leads/leads.jsonl (hidden from the code graph by .graphifyignore; ttm-web has no git yet, so keep it out of any future repo). LEFT: send to the real destination (email / Google Sheet / CRM; owner has not chosen), validation, spam protection. Never commit leads.jsonl.
+// HANDOFF (2026-11-19): PROTOTYPE ONLY: appends leads to ttm-web/leads/leads.jsonl (gitignored via /leads/ and hidden from the code graph by .graphifyignore; never commit it). LEFT: send to the real destination (email / Google Sheet / CRM; owner has not chosen), validation, spam protection. Never commit leads.jsonl.
 import { appendFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 
