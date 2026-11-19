@@ -1,39 +1,87 @@
-// HANDOFF (2026-11-19): Homepage, OLD structure (lead + Top headlines + Latest + White papers + Topics). LEFT: re-skin to the approved Stitch 2026 design once approved (tabbed feed, Most Read, blue newsletter band, dark white-paper band, topic modules). See HANDOFF.md section 7.
+// HANDOFF (2026-11-19): Homepage in the 2026 design: lead + Top headlines, Latest with topic tabs, right rail (Most Read, Business), AI strip, blue newsletter band, dark white-paper band.
+// HANDOFF: Most Read is NOT real yet: it shows recent stories in order, labelled "Sample order" on the page, until analytics data is connected.
 import Link from "next/link";
-import { getLatestPosts, getLatestByCategorySlug, getCategories } from "@/lib/wp";
+import { getLatestPosts, getLatestByCategorySlug, strip, postHref, type Post } from "@/lib/wp";
+import { LeadStory, Headline } from "@/components/PostCard";
 import PostCard from "@/components/PostCard";
 import PostRow from "@/components/PostRow";
+import LatestTabs from "@/components/LatestTabs";
+import Newsletter from "@/components/Newsletter";
+import { WhitePaperDark } from "@/components/WhitePaperCard";
+
+const rows = (list: Post[]) => list.map((p) => <PostRow key={p.id} p={p} />);
 
 export default async function Home() {
-  const [posts, whitePapers, cats] = await Promise.all([getLatestPosts(24), getLatestByCategorySlug("white-paper", 4), getCategories()]);
-  const [lead, ...rest] = posts;
-  const headlines = rest.slice(0, 5);
-  const latest = rest.slice(5, 17);
+  const [posts, tech, business, ai, whitePapers] = await Promise.all([
+    getLatestPosts(30),
+    getLatestByCategorySlug("technology", 6),
+    getLatestByCategorySlug("business", 9),
+    getLatestByCategorySlug("artificial-intelligence", 9),
+    getLatestByCategorySlug("white-paper", 4),
+  ]);
+  // White papers have their own band, so keep them out of the news lists.
+  const news = posts.filter((p) => !(p._embedded?.["wp:term"]?.[0] ?? []).some((t) => t.slug === "white-paper"));
+  const [lead, ...rest] = news;
+  const headlines = rest.slice(0, 4);
+  const latest = rest.slice(4, 10);
+  const mostRead = rest.slice(10, 15);
+  const aiStrip = ai.slice(0, 3);
+  const bizMini = business.filter((p) => !news.slice(0, 15).some((n) => n.id === p.id)).slice(0, 3);
+
   return (
-    <div className="home">
-      <section className="top">
-        {lead && <PostCard p={lead} priority size="lg" />}
-        <aside className="headlines" aria-label="Top headlines">
-          <h2 className="sec-title">Top headlines</h2>
-          {headlines.map((p) => <PostRow key={p.id} p={p} />)}
-        </aside>
-      </section>
+    <>
+      <div className="wrap">
+        <section className="home-top" aria-label="Top stories">
+          {lead && <LeadStory p={lead} />}
+          <aside aria-labelledby="th-h">
+            <h2 id="th-h" className="sec-title">Top headlines</h2>
+            {headlines.map((p) => <Headline key={p.id} p={p} />)}
+          </aside>
+        </section>
 
-      <section className="main-col">
-        <h2 className="sec-title">Latest</h2>
-        {/* On phones the headline list is hidden above, so show those stories here too */}
-        <div className="mobile-only">{headlines.map((p) => <PostRow key={`m${p.id}`} p={p} />)}</div>
-        {latest.map((p) => <PostRow key={p.id} p={p} />)}
-      </section>
+        <div className="home-body">
+          <div className="main-col">
+            <LatestTabs tabs={[
+              { key: "latest", label: "Latest", href: "", rows: rows(latest) },
+              { key: "technology", label: "Technology", href: "/category/technology/", rows: rows(tech.slice(0, 6)) },
+              { key: "business", label: "Business", href: "/category/business/", rows: rows(business.slice(0, 6)) },
+              { key: "ai", label: "AI", href: "/category/artificial-intelligence/", rows: rows(ai.slice(0, 6)) },
+            ]} />
 
-      <aside className="side-col">
-        <h2 className="sec-title">White papers <Link href="/category/white-paper/">View all</Link></h2>
-        <div className="card-grid" style={{ marginTop: 14 }}>
-          {whitePapers.slice(0, 3).map((p) => <PostCard key={p.id} p={p} />)}
+            {aiStrip.length > 0 && (
+              <section aria-labelledby="ai-h" style={{ marginTop: 40 }}>
+                <h2 id="ai-h" className="sec-title">Artificial Intelligence <Link href="/category/artificial-intelligence/">View all</Link></h2>
+                <div className="ai-grid">{aiStrip.map((p) => <PostCard key={p.id} p={p} />)}</div>
+              </section>
+            )}
+          </div>
+
+          <aside className="rail" aria-label="More stories">
+            <section className="rail-block" aria-labelledby="mr-h">
+              <h2 id="mr-h" className="sec-title">Most Read</h2>
+              <p className="note">Sample order — ranking will come from site analytics</p>
+              <ol className="most">{mostRead.map((p) => <li key={p.id}><Link href={postHref(p)}>{strip(p.title.rendered, 120)}</Link></li>)}</ol>
+            </section>
+            {bizMini.length > 0 && (
+              <section className="rail-block" aria-labelledby="biz-h">
+                <h2 id="biz-h" className="sec-title">Business <Link href="/category/business/">View all</Link></h2>
+                <ul className="mini">{bizMini.map((p) => <li key={p.id}><Link href={postHref(p)}>{strip(p.title.rendered, 120)}</Link></li>)}</ul>
+              </section>
+            )}
+          </aside>
         </div>
-        <h2 className="sec-title" style={{ marginTop: 28 }}>Topics</h2>
-        <div className="chips">{cats.slice(0, 14).map((c) => <Link key={c.id} href={`/category/${c.slug}/`}>{c.name}</Link>)}</div>
-      </aside>
-    </div>
+      </div>
+
+      <Newsletter variant="band" />
+
+      {whitePapers.length > 0 && (
+        <section className="wp-band" aria-labelledby="wp-h">
+          <div className="wrap">
+            <h2 id="wp-h" className="sec-title">Visionary Vault: White Papers <Link href="/category/white-paper/">View all white papers →</Link></h2>
+            <div className="wp-row">{whitePapers.map((p) => <WhitePaperDark key={p.id} p={p} />)}</div>
+          </div>
+        </section>
+      )}
+    </>
   );
 }

@@ -1,8 +1,12 @@
-// HANDOFF (2026-11-19): Root layout: theme script (no flash), SiteHeader, footer. LEFT: footer is a placeholder; real footer links are listed in HANDOFF.md section 7. Consent bar not built. AdSense/Tag Manager not added (AdSense is not active on the live site).
+// HANDOFF (2026-11-19): Root layout, re-skinned to the 2026 design: Source Serif 4 + Libre Franklin via next/font, theme script (no flash), header, real footer. Pages wrap their own content (full-width bands need it). LEFT: consent bar, AdSense slots, Tag Manager.
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
+import { Source_Serif_4, Libre_Franklin } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
+
+const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+const sans = Libre_Franklin({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("http://localhost:3000"),
@@ -14,7 +18,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0c0f14" }],
+  themeColor: [{ media: "(prefers-color-scheme: light)", color: "#ffffff" }, { media: "(prefers-color-scheme: dark)", color: "#0f1114" }],
 };
 
 // Runs before first paint: saved choice, else the system setting. No flash of the wrong theme.
@@ -22,15 +26,12 @@ const themeScript = `try{var t=localStorage.getItem('ttm-theme');if(!t){t=matchM
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
       <body>
         <SiteHeader />
-        <main className="wrap">{children}</main>
-        <footer className="ftr"><div className="wrap">
-          <p><Link href="/feed/">RSS</Link><Link href="/category/white-paper/">White Papers</Link></p>
-          <p>© The Tech Marketer. Prototype: coded frontend, content from WordPress.</p>
-        </div></footer>
+        <main>{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );

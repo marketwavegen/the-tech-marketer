@@ -1,19 +1,23 @@
 "use client";
-// HANDOFF (2026-11-19): Real logo (public/logo.png), live menu with submenus, mobile drawer, theme toggle. DONE and checked at 375px and 1280px. LEFT: search overlay, Subscribe button, sticky condensing, dark-mode logo plate is a white chip (a true dark logo is an open item).
+// HANDOFF (2026-11-19): 2026 design header: utility bar (date, Newsletter, search, theme), real logo (public/logo.png), live menu with submenus, mobile drawer. LEFT: search runs on WordPress (?s=) until the coded frontend has its own search page.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
+import TodayDate from "./TodayDate";
 import { menu, WP_ORIGIN, MenuItem } from "@/lib/menu";
 
-function NavLink({ item }: { item: MenuItem }) {
+function NavLink({ item, active }: { item: MenuItem; active?: boolean }) {
   if (item.wp) return <a href={`${WP_ORIGIN}${item.href}`}>{item.label}</a>;
-  return <Link href={item.href!}>{item.label}</Link>;
+  return <Link href={item.href!} aria-current={active ? "page" : undefined}>{item.label}</Link>;
 }
 
 const Chevron = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+);
+const SearchIcon = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
 );
 
 export default function SiteHeader() {
@@ -28,48 +32,61 @@ export default function SiteHeader() {
     return () => document.removeEventListener("keydown", onKey);
   }, []);
 
-  return (
-    <header className="hdr">
-      <div className="wrap">
-        <div className="hdr-bar">
-          <Link href="/" className="logo-link" aria-label="The Tech Marketer, home">
-            <Image className="logo-img" src="/logo.png" alt="The Tech Marketer" width={437} height={114} priority />
-          </Link>
+  const isActive = (it: MenuItem) => !!it.href && (it.href === "/" ? pathname === "/" : pathname.startsWith(it.href));
 
-          <nav aria-label="Main menu" className="desktop-nav">
+  return (
+    <>
+      <div className="util">
+        <div className="wrap">
+          <TodayDate />
+          <div className="util-right">
+            <Link href="/#newsletter">Newsletter</Link>
+            <a className="icon-btn" href={`${WP_ORIGIN}/?s=`} aria-label="Search the site"><SearchIcon /></a>
+            <ThemeToggle />
+          </div>
+        </div>
+      </div>
+      <header className="hdr">
+        <div className="wrap">
+          <div className="hdr-bar">
+            <Link href="/" className="logo-link" aria-label="The Tech Marketer, home">
+              <Image className="logo-img" src="/logo.png" alt="The Tech Marketer" width={437} height={114} priority />
+            </Link>
+
+            <nav aria-label="Main menu" className="desktop-nav">
+              <ul>
+                {menu.map((it) => it.children ? (
+                  <li key={it.label} className="has-sub" data-open={sub === it.label}>
+                    <button type="button" className="item" aria-expanded={sub === it.label} aria-haspopup="true" onClick={() => setSub(sub === it.label ? null : it.label)}>
+                      {it.label}<Chevron />
+                    </button>
+                    <ul className="dd">{it.children.map((c) => <li key={c.label}><NavLink item={c} /></li>)}</ul>
+                  </li>
+                ) : <li key={it.label}><NavLink item={it} active={isActive(it)} /></li>)}
+              </ul>
+            </nav>
+
+            <button type="button" className="icon-btn menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
+
+          <nav id="mobile-menu" aria-label="Mobile menu" className="mnav" data-open={open}>
             <ul>
               {menu.map((it) => it.children ? (
-                <li key={it.label} className="has-sub" data-open={sub === it.label}>
-                  <button type="button" className="item" aria-expanded={sub === it.label} aria-haspopup="true" onClick={() => setSub(sub === it.label ? null : it.label)}>
-                    {it.label}<Chevron />
+                <li key={it.label}>
+                  <button type="button" className="item" aria-expanded={sub === it.label} onClick={() => setSub(sub === it.label ? null : it.label)}>
+                    <span>{it.label}</span><Chevron />
                   </button>
-                  <ul className="dd">{it.children.map((c) => <li key={c.label}><NavLink item={c} /></li>)}</ul>
+                  {sub === it.label && <ul className="sub">{it.children.map((c) => <li key={c.label}><NavLink item={c} /></li>)}</ul>}
                 </li>
-              ) : <li key={it.label}><NavLink item={it} /></li>)}
+              ) : <li key={it.label}><NavLink item={it} active={isActive(it)} /></li>)}
             </ul>
           </nav>
-
-          <ThemeToggle />
-          <button type="button" className="icon-btn menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-              {open ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
-          </button>
         </div>
-
-        <nav id="mobile-menu" aria-label="Mobile menu" className="mnav" data-open={open}>
-          <ul>
-            {menu.map((it) => it.children ? (
-              <li key={it.label}>
-                <button type="button" className="item" aria-expanded={sub === it.label} onClick={() => setSub(sub === it.label ? null : it.label)}>
-                  <span>{it.label}</span><Chevron />
-                </button>
-                {sub === it.label && <ul className="sub">{it.children.map((c) => <li key={c.label}><NavLink item={c} /></li>)}</ul>}
-              </li>
-            ) : <li key={it.label}><NavLink item={it} /></li>)}
-          </ul>
-        </nav>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

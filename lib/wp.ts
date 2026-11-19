@@ -40,6 +40,14 @@ export async function getLatestPosts(perPage = 12, category?: number) {
   return data;
 }
 
+// One page of a category, plus the total from WordPress (for pagination).
+export async function getCategoryPage(category: number, page = 1, perPage = 12) {
+  "use cache";
+  cacheLife("minutes");
+  const { data, total } = await wp<Post[]>(`/posts?per_page=${perPage}&page=${page}&categories=${category}&_embed=1&_fields=${FIELDS}`);
+  return { posts: data, total, pages: Math.max(1, Math.ceil(total / perPage)) };
+}
+
 export async function getPostBySlug(slug: string) {
   "use cache";
   cacheLife("minutes");
@@ -69,7 +77,12 @@ export async function getCategoryBySlug(slug: string) {
 }
 
 export function strip(html: string, max = 160) {
-  const t = html.replace(/<[^>]+>/g, "").replace(/&#8217;/g, "’").replace(/&#8211;/g, "–").replace(/&hellip;/g, "…").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const named: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", hellip: "…", ndash: "–", mdash: "—", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
+  const t = html.replace(/<[^>]+>/g, "")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&([a-z]+);/gi, (m, n) => named[n.toLowerCase()] ?? m)
+    .replace(/\s+/g, " ").trim();
   return t.length > max ? t.slice(0, max - 1) + "…" : t;
 }
 
@@ -108,4 +121,38 @@ export function isWhitePaper(p: Post) {
 }
 export function postHref(p: Post) {
   return isWhitePaper(p) ? `${WP}/${p.slug}/` : `/${p.slug}/`;
+}
+
+// White-paper titles end with " – Sponsor" (en dash). Split it off for the kicker; null when absent.
+export function splitSponsor(title: string) {
+  const t = strip(title, 400);
+  const m = t.match(/^(.*\S)\s+[–-]\s+([^–-]{2,40})$/);
+  return m ? { title: m[1], sponsor: m[2].trim() } : { title: t, sponsor: null as string | null };
+}
+
+// Adds ids to <h2>/<h3> in post HTML and returns them as a table of contents.
+// WordPress posts here mostly use <h3> for sections; the FAQ and Sources headings are included.
+export function withToc(html: string) {
+  const items: { id: string; text: string }[] = [];
+  const used = new Set<string>();
+  const out = html.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (all, tag, attrs, inner) => {
+    const text = strip(inner, 120);
+    if (!text) return all;
+    let id = (attrs.match(/id="([^"]+)"/) || [])[1] || text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+    while (used.has(id)) id += "-2";
+    used.add(id);
+    items.push({ id, text });
+    return /id="/.test(attrs) ? all : `<${tag}${attrs} id="${id}">${inner}</${tag}>`;
+  });
+  return { html: out, items };
+}
+
+// A summary that ends on a full sentence: the first sentence(s) that fit in max characters.
+export function summary(html: string, max = 200) {
+  const t = strip(html, 2000).replace(/\s*\[(…|&hellip;)\]\s*$/, "").replace(/\s*…$/, "");
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
+  if (end > 60) return cut.slice(0, end + 1);
+  return cut.slice(0, cut.lastIndexOf(" ")) + "…";
 }
