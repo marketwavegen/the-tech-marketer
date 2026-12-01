@@ -39,6 +39,8 @@ export default async function CategoryView({ slug, page }: { slug: string; page:
           <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>White Paper</span></nav>
           <h1>Visionary Vault: White Papers</h1>
           <p>Research, guides and reports from technology and industry leaders.</p>
+          {/* TODO(owner review): disclosure wording below needs owner/legal review before launch. */}
+          <p className="wp-disclosure">White papers are sponsored content provided by the companies named on each card.</p>
           <p className="count">{c.count.toLocaleString("en-US")} white papers{page > 1 ? ` · page ${page} of ${pages}` : ""}</p>
         </header>
         <LibrarySearch />
