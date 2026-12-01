@@ -16,6 +16,8 @@ import { landings } from "@/lib/landings";
 
 const WP = process.env.WP_URL ?? "https://thetechmarketer.com";
 const ORIGIN = process.env.WP_ORIGIN_URL ?? WP;
+// Single-segment routes the coded frontend owns. Add a name here when you add app/<name>/page.tsx.
+const OWN_ROUTES = new Set(["search"]);
 const MODE = process.env.WP_PASSTHROUGH === "rewrite" ? "rewrite" : "redirect";
 const API = `${WP}/wp-json/wp/v2`;
 
@@ -66,6 +68,7 @@ export async function proxy(req: NextRequest) {
   if (parts.length > 1) return toWordPress(req);
 
   const slug = decodeURIComponent(parts[0]);
+  if (OWN_ROUTES.has(slug)) return NextResponse.next(); // routes this app builds itself (see app/)
   if (landings[slug]) return NextResponse.next(); // demo landing page built in this app
   const kind = await classify(slug);
   if (kind === "post" || kind === null) return NextResponse.next();

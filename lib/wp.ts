@@ -33,9 +33,9 @@ export type Post = {
   };
 };
 
-const FIELDS = "id,slug,date,date_gmt,modified,modified_gmt,title,excerpt,content,categories,tags,sticky,_embedded,_links";
+export const FIELDS = "id,slug,date,date_gmt,modified,modified_gmt,title,excerpt,content,categories,tags,sticky,_embedded,_links";
 
-async function wp<T>(path: string): Promise<{ data: T; total: number }> {
+export async function wp<T>(path: string): Promise<{ data: T; total: number }> {
   const res = await fetch(`${API}${path}`);
   if (!res.ok) return { data: [] as unknown as T, total: 0 };
   return { data: (await res.json()) as T, total: Number(res.headers.get("x-wp-total") ?? 0) };
