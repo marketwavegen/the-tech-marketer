@@ -1,7 +1,7 @@
 // HANDOFF (2026-11-19): Single entry route (demo landing -> news post -> WP page), 2026 article design: breadcrumb, kicker, serif headline, dek, byline + share, 3:2 hero, contents (rail on desktop, fold-out on phone), body, author box, newsletter, related.
 // HANDOFF: White-paper posts redirect to WordPress (MetForm form). LEFT: Key takeaways box (no field in WordPress yet), named authors (REST gives "thetechmarketer"), JSON-LD from Rank Math, real 308/rewrite in the routing layer.
 import { notFound, redirect } from "next/navigation";
-import Image from "next/image";
+import Cover from "@/components/Cover";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getLatestPosts, getPostBySlug, getPageBySlug, strip, summary, featured, readingTime, primaryCategory, isWhitePaper, withToc, postHref, timeAgo, WP } from "@/lib/wp";
@@ -103,7 +103,7 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
           )}
           {f && (
             <figure className="hero">
-              <Image className="img-32" src={f.src} alt={f.alt} width={1230} height={820} priority sizes="(max-width:760px) 100vw, 680px" />
+              <Cover f={f} className="img-32" sizes="(max-width:760px) 100vw, 680px" priority />
             </figure>
           )}
           {toc.length > 2 && (

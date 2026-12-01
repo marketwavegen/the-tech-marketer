@@ -18,7 +18,11 @@ export type Post = {
   content: { rendered: string };
   categories: number[];
   _embedded?: {
-    "wp:featuredmedia"?: { source_url: string; alt_text?: string; media_details?: { width: number; height: number } }[];
+    "wp:featuredmedia"?: {
+      source_url: string;
+      alt_text?: string;
+      media_details?: { width: number; height: number; sizes?: Record<string, { source_url: string; width: number; height: number }> };
+    }[];
     "wp:term"?: Term[][];
     author?: { name: string }[];
   };
@@ -86,9 +90,27 @@ export function strip(html: string, max = 160) {
   return t.length > max ? t.slice(0, max - 1) + "…" : t;
 }
 
-export function featured(p: Post) {
+// Cover image straight from WordPress (not through /_next/image: fetching the original from
+// WordPress takes ~4 s and the optimiser timed out, leaving broken images on a cold cache).
+// srcSet uses the resized copies WordPress already made in the same shape as the original
+// (e.g. 300/330/420/615 wide for the usual 615x410 covers); square crops are skipped.
+// LiteSpeed serves these as WebP to browsers that accept it.
+export type Cover = { src: string; srcSet: string; alt: string; w: number; h: number };
+export function featured(p: Post): Cover | null {
   const m = p._embedded?.["wp:featuredmedia"]?.[0];
-  return m ? { src: m.source_url, alt: m.alt_text || "", w: m.media_details?.width ?? 1200, h: m.media_details?.height ?? 675 } : null;
+  if (!m?.source_url) return null;
+  const w = m.media_details?.width || 1200;
+  const h = m.media_details?.height || 800;
+  const ratio = w / h;
+  const byWidth = new Map<number, string>();
+  for (const [name, s] of Object.entries(m.media_details?.sizes ?? {})) {
+    if (name === "full" || !s?.source_url || !s.width || !s.height) continue;
+    if (Math.abs(s.width / s.height - ratio) > ratio * 0.03) continue; // other shape (square crops etc.)
+    if (s.width < w) byWidth.set(s.width, s.source_url);
+  }
+  byWidth.set(w, m.source_url);
+  const srcSet = [...byWidth.entries()].sort((a, b) => a[0] - b[0]).map(([width, url]) => `${url} ${width}w`).join(", ");
+  return { src: m.source_url, srcSet, alt: m.alt_text || "", w, h };
 }
 
 export async function getLatestByCategorySlug(slug: string, perPage = 5) {
