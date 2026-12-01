@@ -7,10 +7,16 @@ import type { Metadata } from "next";
 import { getLatestPosts, getPostBySlug, getPageBySlug, strip, summary, featured, readingTime, primaryCategory, isWhitePaper, withToc, WP, SITE, authorName, stamp, wasUpdated, photoCaption, postTags } from "@/lib/wp";
 import { RankedItem } from "@/components/PostCard";
 import ShareRow from "@/components/ShareRow";
+import { getRankMathHead, rankMathMetadata } from "@/lib/rankmath";
 import { landings } from "@/lib/landings";
 import LandingPage from "@/components/Landing";
 import PostRow from "@/components/PostRow";
 import Newsletter from "@/components/Newsletter";
+import AdSlot from "@/components/AdSlot";
+import AuthorBox from "@/components/AuthorBox";
+import BackToTop from "@/components/BackToTop";
+import InlineRelated from "@/components/InlineRelated";
+import "@/app/styles/article.css";
 
 export async function generateStaticParams() {
   const posts = await getLatestPosts(20);
@@ -27,7 +33,7 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
   const cat = primaryCategory(post);
   const title = strip(p.title.rendered, 70);
   const description = summary(p.excerpt.rendered, 160);
-  return {
+  const base: Metadata = {
     title,
     description,
     alternates: { canonical: `${SITE}/${slug}/` },
@@ -42,6 +48,70 @@ export async function generateMetadata({ params }: PageProps<"/[slug]">): Promis
     },
     twitter: { card: "summary_large_image", title, description, images: f ? [f.src] : [] },
   };
+
+  // Rank Math (read from the live page head) wins for title, description, canonical, Open Graph and Twitter, so
+  // search results keep today's titles. Our own article dates, section and tags stay. Falls back to `base` when the
+  // live head cannot be read.
+  const rm = rankMathMetadata(await getRankMathHead(`/${slug}/`));
+  const defined = <T extends object>(o: T | null | undefined): Partial<T> =>
+    Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v !== undefined && v !== null)) as Partial<T>;
+  const rmTitle = (rm.title as { absolute?: string } | undefined)?.absolute?.replace(/^[\s:;,\-–—]+/, "").trim(); // live Rank Math titles can start with ": "
+  const merged: Metadata = {
+    ...base,
+    ...(rmTitle ? { title: { absolute: rmTitle } } : {}),
+    ...defined({ description: rm.description }),
+    ...(rm.alternates?.canonical ? { alternates: rm.alternates } : {}),
+    openGraph: { ...base.openGraph, ...defined(rm.openGraph) } as Metadata["openGraph"],
+    twitter: { ...base.twitter, ...defined(rm.twitter) } as Metadata["twitter"],
+  };
+  // Never override the site-wide robots on a staging copy (NOINDEX=1 keeps everything out of search engines).
+  if (process.env.NOINDEX !== "1" && rm.robots && typeof rm.robots === "object") {
+    merged.robots = { ...rm.robots, googleBot: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } };
+  }
+  return merged;
+}
+
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"]);
+
+// Splits body HTML at TOP-LEVEL paragraph boundaries only (depth 0), so nothing is ever cut inside a
+// blockquote, list, table, figure or div. Returns the html cut after the Nth and Mth top-level <p>, or null
+// when there are fewer than `min` top-level paragraphs (then nothing is injected).
+function splitBody(html: string, cuts: number[], min = 8): string[] | null {
+  const re = /<!--[\s\S]*?-->|<(script|style)\b[\s\S]*?<\/\1\s*>|<(\/?)([a-zA-Z][a-zA-Z0-9-]*)\b(?:"[^"]*"|'[^']*'|[^'">])*?(\/?)>/g;
+  let depth = 0, paras = 0, start = -1, m: RegExpExecArray | null;
+  const ends: number[] = []; // string index after the closing tag of each top-level <p>
+  while ((m = re.exec(html))) {
+    if (m[3] === undefined) continue; // comment, script, style
+    const name = m[3].toLowerCase(), closing = m[2] === "/", selfClose = m[4] === "/" || VOID.has(name);
+    if (closing) { depth = Math.max(0, depth - 1); if (depth === 0 && name === "p" && start >= 0) { paras++; ends.push(m.index + m[0].length); start = -1; } continue; }
+    if (depth === 0 && name === "p") start = m.index;
+    if (!selfClose) depth++;
+  }
+  if (depth !== 0 || paras < min || cuts.some((c) => c > paras)) return null; // unbalanced HTML: do not risk it
+  const parts: string[] = [];
+  let prev = 0;
+  for (const c of cuts) { parts.push(html.slice(prev, ends[c - 1])); prev = ends[c - 1]; }
+  parts.push(html.slice(prev));
+  return parts;
+}
+
+// HOUSE WORDING, FOR OWNER REVIEW (legal/commercial): the affiliate line shown above the body.
+const AFFILIATE_NOTE = "This article contains affiliate links. We may earn a commission at no extra cost to you.";
+const AFF_HOST = /(^|\.)(amzn\.to|amzn\.com|a\.co|shareasale\.com|shareasale-analytics\.com|awin1\.com|zenaps\.com|impact\.com|sjv\.io|pxf\.io|ojrq\.net|linksynergy\.com|click\.linksynergy\.com|anrdoezrs\.net|jdoqocy\.com|tkqlhce\.com|dpbolvw\.net|kqzyfj\.com|commissionjunction\.com|cj\.com|partnerize\.com|prf\.hn|skimresources\.com|redirectingat\.com|go\.skimresources\.com|bit\.ly\/aff|rakuten\.com|click\.linksynergy\.com|avantlink\.com|clk\.tradedoubler\.com|tradedoubler\.com|ebay\.us|rover\.ebay\.com|bestbuy\.7eer\.net|7eer\.net|howl\.link|geni\.us|go\.redirectingat\.com)$/i;
+function hasAffiliateLinks(html: string): boolean {
+  for (const m of html.matchAll(/<a\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (/\brel\s*=\s*["'][^"']*\bsponsored\b/i.test(tag)) return true;
+    const href = tag.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1]?.replace(/&amp;|&#038;/g, "&");
+    if (!href) continue;
+    let u: URL;
+    try { u = new URL(href, SITE); } catch { continue; }
+    const host = u.hostname.replace(/^www\./, "");
+    if (AFF_HOST.test(host)) return true;
+    if (/(^|\.)amazon\.[a-z.]{2,6}$/i.test(host) && (u.searchParams.has("tag") || /\/(dp|gp)\//.test(u.pathname))) return true;
+    if (u.searchParams.has("aff_id") || u.searchParams.has("affiliate_id") || u.searchParams.has("affid") || u.searchParams.has("irclickid") || u.searchParams.has("awinaffid")) return true;
+  }
+  return false;
 }
 
 const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
@@ -67,8 +137,11 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
   const authorLabel = named ?? "The Tech Marketer";
   const caption = photoCaption(post);
   const tags = postTags(post);
-  const [relatedRaw, latestRaw] = post ? await Promise.all([getLatestPosts(6, post.categories[0]), getLatestPosts(16)]) : [[], []];
-  const related = relatedRaw.filter((p) => p.id !== post?.id).slice(0, 3);
+  const [relatedRaw, latestRaw] = post ? await Promise.all([getLatestPosts(10, post.categories[0]), getLatestPosts(16)]) : [[], []];
+  const sameCat = relatedRaw.filter((p) => p.id !== post?.id && !isWhitePaper(p));
+  const related = sameCat.slice(0, 3);
+  // One story of the same category for the in-body "Read next": prefer one not already in the bottom list.
+  const inlinePick = sameCat[3] ?? sameCat[0] ?? null;
   const mostRead = latestRaw.filter((p) => p.id !== post?.id && !isWhitePaper(p)).slice(0, 5);
   const url = `${SITE}/${slug}/`;
   const title = strip(entry.title.rendered, 110);
@@ -100,6 +173,8 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
   // WordPress builds the excerpt from the first paragraph when none is written; skip the dek then, or it repeats the opening.
   const dek = post ? summary(post.excerpt.rendered, 220) : "";
   const showDek = !!dek && !strip(post!.content.rendered, 400).startsWith(dek.slice(0, 60).replace(/…$/, ""));
+  const parts = splitBody(html, [3, 6]);
+  const affiliate = hasAffiliateLinks(html);
   const tocList = <ul className="toc-list">{toc.map((t) => <li key={t.id}><a href={`#${t.id}`}>{t.text}</a></li>)}</ul>;
 
   return (
@@ -143,7 +218,19 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
               {tocList}
             </details>
           )}
-          <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+          {affiliate && <p className="aff-note">{AFFILIATE_NOTE}</p>}
+          {parts ? (
+            <>
+              <div className="prose" dangerouslySetInnerHTML={{ __html: parts[0] }} />
+              <AdSlot slot="in-content" />
+              <div className="prose" dangerouslySetInnerHTML={{ __html: parts[1] }} />
+              {inlinePick && <InlineRelated p={inlinePick} />}
+              <div className="prose" dangerouslySetInnerHTML={{ __html: parts[2] }} />
+            </>
+          ) : (
+            <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+          )}
+          <AdSlot slot="after-body" />
           {tags.length > 0 && (
             <nav className="tags" aria-label="Tags">
               <strong>Tags:</strong>
@@ -151,12 +238,7 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
               {tags.map((t) => <a key={t.id} href={`/tag/${t.slug}/`}>{t.name}</a>)}
             </nav>
           )}
-          {post && (
-            <div className="author">
-              <div className="av" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="8" r="4" /><path d="M4 21c1.5-4 5-5 8-5s6.5 1 8 5" /></svg></div>
-              <div><strong>{authorLabel}</strong><span className="meta">Bridging worlds. Your ally in digital excellence.</span></div>
-            </div>
-          )}
+          {post && <AuthorBox name={named} />}
           {post && <Newsletter />}
           {related.length > 0 && (
             <section className="related" aria-labelledby="rel-h">
@@ -181,10 +263,12 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
                 <p className="note">Sample order — ranking will come from site analytics</p>
                 <ol className="most">{mostRead.map((p) => <RankedItem key={p.id} p={p} />)}</ol>
               </section>
+              <AdSlot slot="rail" />
             </div>
           </aside>
         )}
       </div>
+      <BackToTop />
     </div>
   );
 }
