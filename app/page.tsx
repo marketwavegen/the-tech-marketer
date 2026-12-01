@@ -8,27 +8,40 @@ import PostRow from "@/components/PostRow";
 import LatestTabs from "@/components/LatestTabs";
 import Newsletter from "@/components/Newsletter";
 import { WhitePaperDark } from "@/components/WhitePaperCard";
+import TopicSection from "@/components/TopicSection";
+import { TOPICS, getTopicPosts, getLeadStory } from "@/lib/topics";
 
 const rows = (list: Post[]) => list.map((p) => <PostRow key={p.id} p={p} />);
 
 export default async function Home() {
-  const [posts, tech, business, ai, whitePapers, picksRaw] = await Promise.all([
-    getLatestPosts(30),
+  const [posts, tech, business, ai, whitePapers, picksRaw, tagLead, ...topicPosts] = await Promise.all([
+    getLatestPosts(40),
     getLatestByCategorySlug("technology", 6),
     getLatestByCategorySlug("business", 9),
     getLatestByCategorySlug("artificial-intelligence", 9),
     getLatestByCategorySlug("white-paper", 4),
     getEditorsPicks(4),
+    getLeadStory(),
+    ...TOPICS.map((t) => getTopicPosts(t.slugs)),
   ]);
   // White papers have their own band, so keep them out of the news lists.
   const news = posts.filter((p) => !(p._embedded?.["wp:term"]?.[0] ?? []).some((t) => t.slug === "white-paper"));
-  const [lead, ...rest] = news;
+  // Lead: the hand-picked "lead-story" post if fresh (see lib/topics.ts), else the newest news post.
+  const lead = tagLead ?? news[0];
+  const rest = news.filter((p) => p.id !== lead?.id);
   const headlines = rest.slice(0, 4);
   const latest = rest.slice(4, 10);
   const mostRead = rest.slice(10, 15);
-  const aiStrip = ai.slice(0, 3);
   const picks = picksRaw.filter((p) => p.id !== lead?.id);
-  const bizMini = business.filter((p) => !news.slice(0, 15).some((n) => n.id === p.id)).slice(0, 3);
+  const bizMini = business.filter((p) => !news.slice(0, 15).some((n) => n.id === p.id) && p.id !== lead?.id).slice(0, 3);
+
+  // Every story shown above or beside the topic rows is kept out of them, and out of earlier rows.
+  const seen = new Set<number>([lead, ...headlines, ...latest, ...mostRead, ...picks, ...bizMini].filter(Boolean).map((p) => p!.id));
+  const topics = TOPICS.map((t, i) => {
+    const list = topicPosts[i].filter((p) => !seen.has(p.id)).slice(0, 5);
+    if (list.length >= 3) list.forEach((p) => seen.add(p.id));
+    return { t, list };
+  }).filter((x) => x.list.length >= 3);
 
   return (
     <>
@@ -49,12 +62,7 @@ export default async function Home() {
               { key: "ai", label: "AI", href: "/category/artificial-intelligence/", rows: rows(ai.slice(0, 6)) },
             ]} />
 
-            {aiStrip.length > 0 && (
-              <section aria-labelledby="ai-h" style={{ marginTop: 40 }}>
-                <h2 id="ai-h" className="sec-title">Artificial Intelligence <Link href="/category/artificial-intelligence/">View all</Link></h2>
-                <div className="ai-grid">{aiStrip.map((p) => <PostCard key={p.id} p={p} />)}</div>
-              </section>
-            )}
+            {topics.map(({ t, list }) => <TopicSection key={t.key} topic={t} posts={list} />)}
           </div>
 
           <aside className="rail" aria-label="More stories">
