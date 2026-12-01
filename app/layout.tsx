@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from "next";
 import { Source_Serif_4, Libre_Franklin } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import ConsentBar from "@/components/ConsentBar";
+import Script from "next/script";
 import "./globals.css";
 
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
@@ -28,14 +30,29 @@ export const viewport: Viewport = {
 // Runs before first paint: saved choice, else the system setting. No flash of the wrong theme.
 const themeScript = `try{var t=localStorage.getItem('ttm-theme');if(!t){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}`;
 
+// Consent Mode v2: declared BEFORE any Google tag. Defines dataLayer/gtag, sets everything denied, then restores a saved
+// choice (cookie ttm_consent) synchronously. Loads no external code by itself.
+const consentScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var m=document.cookie.match(/(?:^|; )ttm_consent=([^;]*)/);if(m){var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.v===1&&typeof c.t==='number'&&Date.now()-c.t<31536000000){var a=c.advertising?'granted':'denied',n=c.analytics?'granted':'denied';gtag('consent','update',{ad_storage:a,ad_user_data:a,ad_personalization:a,analytics_storage:n})}}}catch(e){}`;
+const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: themeScript }} /></head>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: consentScript }} />
+      </head>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <ConsentBar />
+        {GA_ID && (
+          <>
+            <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
+            <Script id="ga-config" strategy="afterInteractive">{`gtag('js',new Date());gtag('config','${GA_ID}');`}</Script>
+          </>
+        )}
       </body>
     </html>
   );

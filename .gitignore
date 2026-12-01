@@ -43,3 +43,6 @@ next-env.d.ts
 
 # lead data collected by /api/lead (private; never commit)
 /leads/
+
+# Policy drafts contain [OWNER TO CONFIRM] placeholders: keep them out of this PUBLIC repo until the owner approves.
+/content/policies/

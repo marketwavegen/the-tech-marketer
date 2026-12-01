@@ -2,6 +2,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { WP_ORIGIN } from "@/lib/menu";
+import { CookieSettingsButton } from "@/components/ConsentBar";
+import { SOCIAL, POLICY_LINKS } from "@/lib/site";
 
 type L = { label: string; href: string; wp?: boolean };
 const cols: { title: string; links: L[] }[] = [
@@ -34,6 +36,8 @@ const cols: { title: string; links: L[] }[] = [
 ];
 
 export default function SiteFooter() {
+  const social = Object.entries(SOCIAL).filter(([, url]) => url);
+  const policies = POLICY_LINKS.filter((l) => l.enabled);
   return (
     <footer className="ftr">
       <div className="wrap">
@@ -43,6 +47,11 @@ export default function SiteFooter() {
               <Image src="/logo.png" alt="The Tech Marketer" width={437} height={114} />
             </Link>
             <p>Bridging worlds. Your ally in digital excellence.</p>
+            {social.length > 0 && (
+              <ul className="ftr-social" aria-label="Follow us">
+                {social.map(([name, url]) => <li key={name}><a href={url} rel="noopener" style={{ textTransform: "capitalize" }}>{name}</a></li>)}
+              </ul>
+            )}
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
@@ -53,6 +62,12 @@ export default function SiteFooter() {
         </div>
         <div className="ftr-bottom">
           <span>© 2026 The Tech Marketer. All rights reserved.</span>
+          {policies.length > 0 && (
+            <ul className="ftr-policies" aria-label="Policies">
+              {policies.map((l) => <li key={l.label}><a href={`${WP_ORIGIN}${l.href}`}>{l.label}</a></li>)}
+            </ul>
+          )}
+          <CookieSettingsButton />
           <Link href="/feed/">RSS feed</Link>
         </div>
       </div>
