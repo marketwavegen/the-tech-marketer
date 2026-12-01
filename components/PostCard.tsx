@@ -1,7 +1,13 @@
-// HANDOFF (2026-11-19): Story pieces for the 2026 design. LeadStory = big lead; PostCard = grid card; Headline = compact row with small thumbnail. All covers 3:2, square corners.
+// HANDOFF (2026-12-01): Story pieces. LeadStory = big lead; PostCard = grid card (also the 2x2 top grid); Headline = compact row with thumbnail; RankedItem = numbered row with thumbnail (Most Read). Bylines show only for named authors (authorName). All covers 3:2.
 import Link from "next/link";
 import Cover from "./Cover";
-import { Post, featured, strip, summary, timeAgo, primaryCategory, postHref } from "@/lib/wp";
+import { Post, featured, strip, summary, timeAgo, primaryCategory, postHref, authorName } from "@/lib/wp";
+
+// "By Jane Doe · Nov 18, 2026", or just the date for the house account.
+export function Meta({ p }: { p: Post }) {
+  const a = authorName(p);
+  return <span className="meta">{a && <>By <strong className="by">{a}</strong> · </>}{timeAgo(p.date)}</span>;
+}
 
 export function LeadStory({ p }: { p: Post }) {
   const f = featured(p);
@@ -14,24 +20,24 @@ export function LeadStory({ p }: { p: Post }) {
           {cat && <span className="kicker">{cat.name}</span>}
           <h2>{strip(p.title.rendered, 160)}</h2>
           <p className="dek">{summary(p.excerpt.rendered, 200)}</p>
-          <span className="meta">{timeAgo(p.date)}</span>
+          <Meta p={p} />
         </div>
       </Link>
     </article>
   );
 }
 
-export default function PostCard({ p }: { p: Post }) {
+export default function PostCard({ p, compact = false, priority = false }: { p: Post; compact?: boolean; priority?: boolean }) {
   const f = featured(p);
   const cat = primaryCategory(p);
   return (
-    <article className="card">
+    <article className={compact ? "card compact" : "card"}>
       <Link href={postHref(p)}>
-        {f ? <Cover f={f} className="img-32" sizes="(max-width:700px) 100vw, 300px" /> : <div className="img-32 ph" />}
+        {f ? <Cover f={f} className="img-32" sizes={compact ? "(max-width:960px) 50vw, 200px" : "(max-width:700px) 100vw, 300px"} priority={priority} /> : <div className="img-32 ph" />}
         <div className="b">
           {cat && <span className="kicker">{cat.name}</span>}
           <h3>{strip(p.title.rendered, 140)}</h3>
-          <span className="meta">{timeAgo(p.date)}</span>
+          <Meta p={p} />
         </div>
       </Link>
     </article>
@@ -51,5 +57,17 @@ export function Headline({ p }: { p: Post }) {
         {f && <Cover f={f} alt="" sizes="96px" />}
       </Link>
     </article>
+  );
+}
+
+export function RankedItem({ p }: { p: Post }) {
+  const f = featured(p);
+  return (
+    <li>
+      <Link href={postHref(p)} className="ranked">
+        <span className="ranked-t">{strip(p.title.rendered, 110)}</span>
+        {f && <Cover f={f} alt="" sizes="72px" />}
+      </Link>
+    </li>
   );
 }

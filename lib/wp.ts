@@ -12,7 +12,11 @@ export type Post = {
   id: number;
   slug: string;
   date: string;
+  date_gmt?: string;
   modified: string;
+  modified_gmt?: string;
+  tags?: number[];
+  sticky?: boolean;
   title: { rendered: string };
   excerpt: { rendered: string };
   content: { rendered: string };
@@ -21,14 +25,15 @@ export type Post = {
     "wp:featuredmedia"?: {
       source_url: string;
       alt_text?: string;
+      caption?: { rendered: string };
       media_details?: { width: number; height: number; sizes?: Record<string, { source_url: string; width: number; height: number }> };
     }[];
     "wp:term"?: Term[][];
-    author?: { name: string }[];
+    author?: { name: string; slug?: string }[];
   };
 };
 
-const FIELDS = "id,slug,date,modified,title,excerpt,content,categories,_embedded,_links";
+const FIELDS = "id,slug,date,date_gmt,modified,modified_gmt,title,excerpt,content,categories,tags,sticky,_embedded,_links";
 
 async function wp<T>(path: string): Promise<{ data: T; total: number }> {
   const res = await fetch(`${API}${path}`);
@@ -177,4 +182,50 @@ export function summary(html: string, max = 200) {
   const end = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("? "), cut.lastIndexOf("! "));
   if (end > 60) return cut.slice(0, end + 1);
   return cut.slice(0, cut.lastIndexOf(" ")) + "…";
+}
+
+// Public address of the site (canonicals, structured data). Override with SITE_URL on staging.
+export const SITE = (process.env.SITE_URL ?? "https://thetechmarketer.com").replace(/\/$/, "");
+
+// The WordPress account "thetechmarketer" is the house account, not a person. Named authors show; it does not.
+export function authorName(p: Post) {
+  const a = p._embedded?.author?.[0];
+  if (!a?.name || a.slug === "thetechmarketer" || a.name === "thetechmarketer") return null;
+  return a.name;
+}
+
+// "Nov 18, 2026, 10:39 PM IST". WordPress `date` is already site-local time (GMT+5:30, no timezone name set).
+export function stamp(local: string) {
+  const m = local.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+  if (!m) return local;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const h = Number(m[4]);
+  return `${months[Number(m[2]) - 1]} ${Number(m[3])}, ${m[1]}, ${h % 12 || 12}:${m[5]} ${h < 12 ? "AM" : "PM"} IST`;
+}
+
+// Shown only when the post was edited more than an hour after it went out.
+export function wasUpdated(p: Post) {
+  if (!p.date_gmt || !p.modified_gmt) return false;
+  return Date.parse(p.modified_gmt + "Z") - Date.parse(p.date_gmt + "Z") > 3_600_000;
+}
+
+export function photoCaption(p: Post) {
+  return strip(p._embedded?.["wp:featuredmedia"]?.[0]?.caption?.rendered ?? "", 300);
+}
+
+export function postTags(p: Post): Term[] {
+  return p._embedded?.["wp:term"]?.[1] ?? [];
+}
+
+// Editor's Picks: posts marked "Stick to the top of the blog" in WordPress, else posts tagged "editors-pick".
+// Empty until an editor marks some; the homepage hides the block then.
+export async function getEditorsPicks(n = 4) {
+  "use cache";
+  cacheLife("minutes");
+  const { data: sticky } = await wp<Post[]>(`/posts?sticky=true&per_page=${n}&_embed=1&_fields=${FIELDS}`);
+  if (sticky.length) return sticky;
+  const { data: tag } = await wp<{ id: number }[]>(`/tags?slug=editors-pick&_fields=id`);
+  if (!tag[0]) return [];
+  const { data } = await wp<Post[]>(`/posts?tags=${tag[0].id}&per_page=${n}&_embed=1&_fields=${FIELDS}`);
+  return data;
 }

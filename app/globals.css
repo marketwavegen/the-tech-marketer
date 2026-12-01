@@ -295,3 +295,28 @@ img{max-width:100%}
 @media(min-width:1200px){.lead h2{font-size:48px;line-height:52px;letter-spacing:-.5px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 [hidden]{display:none!important}
+/* ---------- 2026-12-01: Tech Times study additions ---------- */
+.share{flex-wrap:wrap}
+.share-copy{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;border:0;background:none;color:var(--ink-muted);cursor:pointer}
+.share-copy:hover{background:var(--surface-2);color:var(--action)}
+.top-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;align-content:start}
+.card.compact h3{font-size:16px;line-height:21px;margin:6px 0 4px}
+.card.compact .b{padding-top:8px}
+.meta .by{font-weight:600;color:var(--ink)}
+.most li{display:block}
+.most .ranked{display:grid;grid-template-columns:28px minmax(0,1fr) 72px;gap:10px;align-items:start}
+.most li::before{content:none}
+.most .ranked::before{content:counter(mr);font:700 22px/24px var(--serif);color:var(--ink-muted)}
+.most .ranked img{width:72px;height:auto;aspect-ratio:3/2;object-fit:cover;background:var(--surface-2)}
+.most .ranked-t{font:700 15px/20px var(--serif)}
+.most .ranked:hover .ranked-t{color:var(--action)}
+.stamp{display:flex;flex-wrap:wrap;gap:4px 10px;color:var(--ink-muted);font-size:13px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:28px;padding-top:14px;border-top:1px solid var(--rule);font-size:14px}
+.tags strong{font-weight:700;margin-right:4px}
+.tags a{padding:4px 10px;border:1px solid var(--border-strong);border-radius:4px;color:var(--ink)}
+.tags a:hover{border-color:var(--action);color:var(--action)}
+@media(min-width:960px){
+  .home-top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+  .card.compact h3{font-size:17px;line-height:22px}
+}
+

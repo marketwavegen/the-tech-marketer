@@ -9,7 +9,11 @@ const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", dis
 const sans = Libre_Franklin({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
+  metadataBase: new URL(process.env.SITE_URL ?? "https://thetechmarketer.com"),
+  // Large image previews matter for Google Discover. Set NOINDEX=1 on any staging copy so it is never indexed.
+  robots: process.env.NOINDEX === "1"
+    ? { index: false, follow: false }
+    : { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
   title: { default: "Technology News & AI Updates | The Tech Marketer", template: "%s - The Tech Marketer" },
   description: "Technology news, AI updates, marketing and business insights.",
   alternates: { types: { "application/rss+xml": "/feed/" } },

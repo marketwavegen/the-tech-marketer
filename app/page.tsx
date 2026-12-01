@@ -1,8 +1,8 @@
-// HANDOFF (2026-11-19): Homepage in the 2026 design: lead + Top headlines, Latest with topic tabs, right rail (Most Read, Business), AI strip, blue newsletter band, dark white-paper band.
+// HANDOFF (2026-12-01): Homepage: lead + 2x2 image grid (Tech Times study), Latest with topic tabs, right rail (Editor's Picks when marked, Most Read with thumbnails, Business), AI strip, blue newsletter band, dark white-paper band.
 // HANDOFF: Most Read is NOT real yet: it shows recent stories in order, labelled "Sample order" on the page, until analytics data is connected.
 import Link from "next/link";
-import { getLatestPosts, getLatestByCategorySlug, strip, postHref, type Post } from "@/lib/wp";
-import { LeadStory, Headline } from "@/components/PostCard";
+import { getLatestPosts, getLatestByCategorySlug, getEditorsPicks, strip, postHref, type Post } from "@/lib/wp";
+import { LeadStory, Headline, RankedItem } from "@/components/PostCard";
 import PostCard from "@/components/PostCard";
 import PostRow from "@/components/PostRow";
 import LatestTabs from "@/components/LatestTabs";
@@ -12,12 +12,13 @@ import { WhitePaperDark } from "@/components/WhitePaperCard";
 const rows = (list: Post[]) => list.map((p) => <PostRow key={p.id} p={p} />);
 
 export default async function Home() {
-  const [posts, tech, business, ai, whitePapers] = await Promise.all([
+  const [posts, tech, business, ai, whitePapers, picksRaw] = await Promise.all([
     getLatestPosts(30),
     getLatestByCategorySlug("technology", 6),
     getLatestByCategorySlug("business", 9),
     getLatestByCategorySlug("artificial-intelligence", 9),
     getLatestByCategorySlug("white-paper", 4),
+    getEditorsPicks(4),
   ]);
   // White papers have their own band, so keep them out of the news lists.
   const news = posts.filter((p) => !(p._embedded?.["wp:term"]?.[0] ?? []).some((t) => t.slug === "white-paper"));
@@ -26,6 +27,7 @@ export default async function Home() {
   const latest = rest.slice(4, 10);
   const mostRead = rest.slice(10, 15);
   const aiStrip = ai.slice(0, 3);
+  const picks = picksRaw.filter((p) => p.id !== lead?.id);
   const bizMini = business.filter((p) => !news.slice(0, 15).some((n) => n.id === p.id)).slice(0, 3);
 
   return (
@@ -33,10 +35,9 @@ export default async function Home() {
       <div className="wrap">
         <section className="home-top" aria-label="Top stories">
           {lead && <LeadStory p={lead} />}
-          <aside aria-labelledby="th-h">
-            <h2 id="th-h" className="sec-title">Top headlines</h2>
-            {headlines.map((p) => <Headline key={p.id} p={p} />)}
-          </aside>
+          <div className="top-grid" aria-label="Top headlines">
+            {headlines.map((p, i) => <PostCard key={p.id} p={p} compact priority={i < 2} />)}
+          </div>
         </section>
 
         <div className="home-body">
@@ -57,10 +58,16 @@ export default async function Home() {
           </div>
 
           <aside className="rail" aria-label="More stories">
+            {picks.length > 0 && (
+              <section className="rail-block" aria-labelledby="ep-h">
+                <h2 id="ep-h" className="sec-title">Editor&apos;s Picks</h2>
+                {picks.map((p) => <Headline key={p.id} p={p} />)}
+              </section>
+            )}
             <section className="rail-block" aria-labelledby="mr-h">
               <h2 id="mr-h" className="sec-title">Most Read</h2>
               <p className="note">Sample order — ranking will come from site analytics</p>
-              <ol className="most">{mostRead.map((p) => <li key={p.id}><Link href={postHref(p)}>{strip(p.title.rendered, 120)}</Link></li>)}</ol>
+              <ol className="most">{mostRead.map((p) => <RankedItem key={p.id} p={p} />)}</ol>
             </section>
             {bizMini.length > 0 && (
               <section className="rail-block" aria-labelledby="biz-h">
