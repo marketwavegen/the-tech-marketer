@@ -10,6 +10,12 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [{ protocol: "https", hostname: "thetechmarketer.com" }],
   },
+  experimental: {
+    // Hostinger's build sandbox cannot start Turbopack's helper child processes (build log: "node process exited
+    // before we could connect to it" while processing CSS). Worker threads run inside the build process instead.
+    // Node 24.13.1+ falls back to child processes by itself (Hostinger builds on Node 22).
+    turbopackPluginRuntimeStrategy: "workerThreads",
+  },
   turbopack: {
     rules: {
       "*.css": {
