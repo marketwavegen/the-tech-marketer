@@ -41,7 +41,7 @@ export default function SiteHeader() {
           <TodayDate />
           <div className="util-right">
             <Link href="/#newsletter">Newsletter</Link>
-            <a className="icon-btn" href={`${WP_ORIGIN}/?s=`} aria-label="Search the site"><SearchIcon /></a>
+            <Link className="icon-btn" href="/search/" aria-label="Search the site"><SearchIcon /></Link>
             <ThemeToggle />
           </div>
         </div>
@@ -83,6 +83,7 @@ export default function SiteHeader() {
                   {sub === it.label && <ul className="sub">{it.children.map((c) => <li key={c.label}><NavLink item={c} /></li>)}</ul>}
                 </li>
               ) : <li key={it.label}><NavLink item={it} active={isActive(it)} /></li>)}
+              <li><Link href="/search/" aria-current={pathname.startsWith("/search") ? "page" : undefined}>Search</Link></li>
             </ul>
           </nav>
         </div>
