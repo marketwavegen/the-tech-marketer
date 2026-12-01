@@ -6,12 +6,17 @@
 //   - WordPress pages (landing pages, thank-you pages, About, Contact, Memes, Quiz...) -> WordPress
 //   - white-paper posts (MetForm lead forms need WordPress scripts)                 -> WordPress
 //   - any other WordPress URL shape we do not build (/tag/, /author/, /page/2/, ...) -> WordPress
-//   - a single-segment slug that is neither a post nor a page                       -> real 404
+//   - a single-segment slug that is neither a post nor a page: ask the origin (HEAD). Coded landing folders and server
+//     files exist there -> passed through; only if the origin also says 404 -> our real 404
+// POST requests (OTP lead handler at /store-data/lp-otp-handler.php) pass through too: a 308 keeps method and body,
+// but rewrite mode (WP_PASSTHROUGH=rewrite) is the safe production mode for them (the URL never changes).
 //
 // WP_PASSTHROUGH=redirect (default, prototype): 308 to the live site.
 // WP_PASSTHROUGH=rewrite (production): serve WordPress from WP_ORIGIN_URL under the same domain, so URLs never change.
 // LEFT: in production WP_ORIGIN_URL must be a separate origin for WordPress (e.g. a wp. subdomain), or rewrite loops.
 import { NextResponse, type NextRequest } from "next/server";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { landings } from "@/lib/landings";
 
 const WP = process.env.WP_URL ?? "https://thetechmarketer.com";
@@ -35,18 +40,28 @@ async function json<T>(url: string): Promise<T | null> {
   }
 }
 
-async function classify(slug: string): Promise<Kind | null> {
-  const hit = memo.get(slug);
-  if (hit && Date.now() - hit.at < 300_000) return hit.kind;
+async function getWhitePaperId() {
   if (whitePaperId === null) {
     const c = await json<{ id: number }[]>(`${API}/categories?slug=white-paper&_fields=id`);
     whitePaperId = c?.[0]?.id ?? -1;
   }
+  return whitePaperId;
+}
+
+async function classify(slug: string): Promise<Kind | null> {
+  const hit = memo.get(slug);
+  if (hit && Date.now() - hit.at < 300_000) return hit.kind;
+  const wpId = await getWhitePaperId();
   const s = encodeURIComponent(slug);
-  const posts = await json<{ categories: number[] }[]>(`${API}/posts?slug=${s}&_fields=id,categories`);
+  // `content` is requested only to spot posts built with Elementor (15 of 2,316 on 2026-12-01): their markup needs
+  // Elementor's own CSS and scripts, so, like pages and white papers, WordPress has to serve them.
+  const posts = await json<{ categories: number[]; content?: { rendered?: string } }[]>(`${API}/posts?slug=${s}&_fields=id,categories,content`);
   if (posts === null) return null; // WordPress unreachable: let the page handle it
   let kind: Kind;
-  if (posts.length) kind = posts[0].categories.includes(whitePaperId) ? "white-paper" : "post";
+  if (posts.length) {
+    const html = posts[0].content?.rendered ?? "";
+    kind = posts[0].categories.includes(wpId) ? "white-paper" : /data-elementor-type|elementor-element|elementor-widget/.test(html) ? "page" : "post";
+  }
   else {
     const pages = await json<unknown[]>(`${API}/pages?slug=${s}&_fields=id`);
     if (pages === null) return null;
@@ -56,14 +71,105 @@ async function classify(slug: string): Promise<Kind | null> {
   return kind;
 }
 
+function wpTarget(pathAndQuery: string) {
+  return new URL(pathAndQuery, MODE === "rewrite" ? ORIGIN : WP);
+}
+
 function toWordPress(req: NextRequest) {
-  const target = new URL(req.nextUrl.pathname + req.nextUrl.search, MODE === "rewrite" ? ORIGIN : WP);
+  const target = wpTarget(req.nextUrl.pathname + req.nextUrl.search);
   return MODE === "rewrite" ? NextResponse.rewrite(target) : NextResponse.redirect(target, 308);
 }
 
+// Coded landing pages (public_html/<slug>/index.html) and other server files are not in the REST API. Before a 404,
+// ask the origin with a HEAD request (5 s timeout, answer cached 5 min). Anything but 404 belongs to the origin.
+const originMemo = new Map<string, { exists: boolean; at: number }>();
+async function originHas(pathname: string): Promise<boolean> {
+  const hit = originMemo.get(pathname);
+  if (hit && Date.now() - hit.at < 300_000) return hit.exists;
+  let exists = true; // unreachable or timeout: do not risk a false 404 on a live campaign page
+  try {
+    const r = await fetch(new URL(pathname, ORIGIN), { method: "HEAD", redirect: "manual", signal: AbortSignal.timeout(5000) });
+    exists = r.status !== 404;
+  } catch {
+    return true;
+  }
+  originMemo.set(pathname, { exists, at: Date.now() });
+  return exists;
+}
+
+function notFound(req: NextRequest) {
+  return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+}
+
+// Files this app serves itself: anything in public/ (and the /icon.png metadata route).
+function isOwnFile(pathname: string) {
+  if (pathname === "/icon.png" || pathname === "/news-sitemap.xml") return true; // /news-sitemap.xml: app/news-sitemap.xml/route.ts
+  if (pathname.includes("..") || pathname.includes("\\")) return false;
+  try {
+    return existsSync(join(process.cwd(), "public", decodeURIComponent(pathname)));
+  } catch {
+    return false;
+  }
+}
+
+// Short links: /?p=<id> and /?page_id=<id> (WordPress "shortlink"). 308 to the canonical address.
+async function shortLink(req: NextRequest) {
+  const q = req.nextUrl.searchParams;
+  const postId = q.get("p");
+  const pageId = q.get("page_id");
+  const id = postId ?? pageId;
+  if (!id || !/^\d{1,10}$/.test(id)) return null;
+  const rest = new URLSearchParams(q);
+  rest.delete("p");
+  rest.delete("page_id");
+  const tail = rest.size ? `?${rest}` : "";
+  if (postId) {
+    const post = await json<{ slug: string; categories: number[] }>(`${API}/posts/${id}?_fields=slug,categories`);
+    if (post) {
+      const path = `/${post.slug}/${tail}`;
+      if (post.categories.includes(await getWhitePaperId())) return MODE === "rewrite" ? NextResponse.rewrite(wpTarget(path)) : NextResponse.redirect(wpTarget(path), 308);
+      return NextResponse.redirect(new URL(path, req.nextUrl), 308);
+    }
+  } else {
+    const page = await json<{ link: string }>(`${API}/pages/${id}?_fields=link`);
+    if (page) {
+      const u = new URL(page.link);
+      return MODE === "rewrite" ? NextResponse.rewrite(wpTarget(u.pathname + tail)) : NextResponse.redirect(wpTarget(u.pathname + tail), 308);
+    }
+  }
+  // Unknown id. If WordPress is unreachable let the homepage render instead of a false 404.
+  const probe = await json<unknown>(`${API}/types/post`);
+  return probe === null ? null : notFound(req);
+}
+
 export async function proxy(req: NextRequest) {
-  const parts = req.nextUrl.pathname.split("/").filter(Boolean);
-  if (parts.length === 0) return NextResponse.next();
+  const pathname = req.nextUrl.pathname;
+  const parts = pathname.split("/").filter(Boolean);
+  if (parts.length === 0) {
+    if (req.nextUrl.searchParams.has("p") || req.nextUrl.searchParams.has("page_id")) {
+      const r = await shortLink(req);
+      if (r) return r;
+    }
+    return NextResponse.next();
+  }
+
+  // Dotted paths (robots.txt, sitemap_index.xml, ads.txt, llms.txt, wp-login.php, wp-content/...): only the files
+  // this app serves stay here, the rest belongs to WordPress.
+  if (parts[parts.length - 1].includes(".") || parts.some((p) => p.startsWith("."))) {
+    return isOwnFile(pathname) ? NextResponse.next() : toWordPress(req);
+  }
+
+  // Routes this app builds: /feed/, /category/<slug>/, /category/<slug>/page/<n>/, /category/<slug>/feed/.
+  // Nested categories (/category/<parent>/<child>/...) and everything else under /category/ belong to WordPress.
+  if (parts[0] === "category") {
+    const own =
+      parts.length === 2 ||
+      (parts.length === 3 && parts[2] === "feed") ||
+      (parts.length === 4 && parts[2] === "page" && /^\d+$/.test(parts[3]));
+    return own ? NextResponse.next() : toWordPress(req);
+  }
+  if (parts[0] === "feed") return parts.length === 1 ? NextResponse.next() : toWordPress(req);
+
   // Multi-segment URLs the app does not build (tags, authors, archives...) belong to WordPress.
   if (parts.length > 1) return toWordPress(req);
 
@@ -72,11 +178,11 @@ export async function proxy(req: NextRequest) {
   if (landings[slug]) return NextResponse.next(); // demo landing page built in this app
   const kind = await classify(slug);
   if (kind === "post" || kind === null) return NextResponse.next();
-  if (kind === "missing") return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+  if (kind === "missing") return (await originHas(pathname)) ? toWordPress(req) : notFound(req);
   return toWordPress(req); // page or white paper
 }
 
 export const config = {
-  // Skip routes this app owns and static files (anything with a dot).
-  matcher: ["/((?!api/|_next/|category/|feed/|feed$|category$|.*\\.).+)"],
+  // Everything except Next internals and this app's own API. Dotted paths, /category/ and /feed/ are decided in proxy().
+  matcher: ["/((?!api/|_next/).*)"],
 };
