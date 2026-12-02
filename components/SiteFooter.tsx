@@ -1,7 +1,6 @@
 // HANDOFF (2026-11-19): Footer with the real live-site links (HANDOFF.md section 7). Links to WordPress pages point at the live site until the routing layer passes them through.
 import Link from "next/link";
 import Image from "next/image";
-import { WP_ORIGIN } from "@/lib/menu";
 import { CookieSettingsButton } from "@/components/ConsentBar";
 import { SOCIAL, POLICY_LINKS } from "@/lib/site";
 
@@ -56,7 +55,7 @@ export default function SiteFooter() {
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
               <h2>{c.title}</h2>
-              <ul>{c.links.map((l) => <li key={l.label}>{l.wp ? <a href={`${WP_ORIGIN}${l.href}`}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>)}</ul>
+              <ul>{c.links.map((l) => <li key={l.label}>{l.wp ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>)}</ul>
             </nav>
           ))}
         </div>
@@ -64,7 +63,7 @@ export default function SiteFooter() {
           <span>© 2026 The Tech Marketer. All rights reserved.</span>
           {policies.length > 0 && (
             <ul className="ftr-policies" aria-label="Policies">
-              {policies.map((l) => <li key={l.label}><a href={`${WP_ORIGIN}${l.href}`}>{l.label}</a></li>)}
+              {policies.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}
             </ul>
           )}
           <CookieSettingsButton />

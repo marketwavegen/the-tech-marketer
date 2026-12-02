@@ -147,7 +147,8 @@ export function isWhitePaper(p: Post) {
   return (p._embedded?.["wp:term"]?.[0] ?? []).some((t) => t.slug === "white-paper");
 }
 export function postHref(p: Post) {
-  return isWhitePaper(p) ? `${WP}/${p.slug}/` : `/${p.slug}/`;
+  // Relative on purpose: the routing layer (proxy.ts) sends white papers to WordPress, so the link stays on whichever host the visitor is on.
+  return `/${p.slug}/`;
 }
 
 // White-paper titles end with " – Sponsor" (en dash). Split it off for the kicker; null when absent.

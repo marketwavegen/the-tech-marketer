@@ -6,10 +6,10 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import ThemeToggle from "./ThemeToggle";
 import TodayDate from "./TodayDate";
-import { menu, WP_ORIGIN, MenuItem } from "@/lib/menu";
+import { menu, MenuItem } from "@/lib/menu";
 
 function NavLink({ item, active }: { item: MenuItem; active?: boolean }) {
-  if (item.wp) return <a href={`${WP_ORIGIN}${item.href}`}>{item.label}</a>;
+  if (item.wp) return <a href={item.href}>{item.label}</a>; // relative: proxy.ts passes it to WordPress on the same host
   return <Link href={item.href!} aria-current={active ? "page" : undefined}>{item.label}</Link>;
 }
 
