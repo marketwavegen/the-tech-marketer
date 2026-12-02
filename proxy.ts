@@ -25,6 +25,11 @@ const ORIGIN = process.env.WP_ORIGIN_URL ?? WP;
 const OWN_ROUTES = new Set(["search"]);
 const MODE = process.env.WP_PASSTHROUGH === "rewrite" ? "rewrite" : "redirect";
 const API = `${WP}/wp-json/wp/v2`;
+// WHITEPAPERS_IN_APP=1: white papers (category white-paper) are served by this app instead of WordPress. Default OFF.
+// ?wp=1 always sends a post/page to WordPress (the "original page" link); WHITEPAPERS_WP_ONLY (comma separated slugs)
+// keeps single papers the new page cannot render on WordPress. Both only apply while the flag is on.
+const WP_IN_APP = process.env.WHITEPAPERS_IN_APP === "1";
+const WP_ONLY = new Set((process.env.WHITEPAPERS_WP_ONLY ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
 
 type Kind = "post" | "white-paper" | "page" | "missing";
 // Best-effort memory cache (5 min). Proxy may run in a fresh instance, so this is only an optimisation.
@@ -176,7 +181,9 @@ export async function proxy(req: NextRequest) {
   const slug = decodeURIComponent(parts[0]);
   if (OWN_ROUTES.has(slug)) return NextResponse.next(); // routes this app builds itself (see app/)
   if (landings[slug]) return NextResponse.next(); // demo landing page built in this app
+  if (WP_IN_APP && req.nextUrl.searchParams.get("wp") === "1") return toWordPress(req); // escape hatch: original WordPress page
   const kind = await classify(slug);
+  if (WP_IN_APP && kind === "white-paper" && !WP_ONLY.has(slug.toLowerCase())) return NextResponse.next();
   if (kind === "post" || kind === null) return NextResponse.next();
   if (kind === "missing") return (await originHas(pathname)) ? toWordPress(req) : notFound(req);
   return toWordPress(req); // page or white paper

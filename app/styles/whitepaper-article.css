@@ -1,0 +1,39 @@
+/* White-paper article (2026 design). Flat, no shadows. One grid: header+intro | form panel | rest. */
+.wpa-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:0;padding-top:20px;padding-bottom:32px}
+.wpa-a,.wpa-b{min-width:0;max-width:var(--reading)}
+.wpa-title{font-family:var(--serif);font-size:30px;line-height:34px;font-weight:700;letter-spacing:-.3px;margin:10px 0 12px;text-wrap:balance}
+.wpa-a .dek{font-family:var(--serif);font-size:19px;line-height:28px;color:var(--ink-muted);margin:0 0 16px}
+.wpa-a .sp-bar{margin-top:4px}
+.wpa-a .toc-m{margin:0 0 20px}
+.wpa-prose{margin-top:20px}
+.wpa-b .wpa-prose{margin-top:0}
+.wpa-prose figure{margin:1.4em 0}
+.wpa-prose figure img,.wpa-prose img{max-width:100%;height:auto}
+.wpa-prose hr{border:0;border-top:1px solid var(--rule);margin:1.8em 0}
+.wpa-prose h2{font-size:26px;line-height:32px}
+.wpa-prose table{width:100%}
+.wpa-prose th{font-weight:700}
+.wpa-orig{font-family:var(--serif);font-size:18px;line-height:28px;margin:8px 0 0}
+.wpa-orig a{color:var(--action);text-decoration:underline;text-underline-offset:2px}
+.wpa-orig a:hover{color:var(--action-hover)}
+.wpa-panel{margin:28px 0;padding:20px 0 0;border-top:2px solid var(--ink);scroll-margin-top:90px}
+.wpa-panel-h{font-family:var(--serif);font-size:22px;line-height:28px;font-weight:700;margin:0 0 4px}
+.wpa-panel-by{font:600 13px/18px var(--sans);color:var(--ink-muted);margin:0 0 14px}
+.wpa-toc{margin-top:24px}
+.wpa-toc .toc-list{margin-top:10px}
+.wpa-more{padding-bottom:48px}
+.wpa-more .wp-grid{margin-top:8px}
+@media(min-width:700px){
+  .wpa-title{font-size:38px;line-height:44px}
+  .wpa-more .wp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:960px){
+  .wpa-grid{grid-template-columns:minmax(0,var(--reading)) 340px;justify-content:space-between;column-gap:56px;padding-top:28px}
+  .wpa-a{grid-column:1;grid-row:1}
+  .wpa-b{grid-column:1;grid-row:2}
+  .wpa-panel{grid-column:2;grid-row:1 / span 2;align-self:start;position:sticky;top:96px;margin:0;max-height:calc(100vh - 112px);overflow-y:auto}
+  .wpa-a .toc-m{display:none}
+}
+@media(max-width:959px){
+  .wpa-toc{display:none}
+}

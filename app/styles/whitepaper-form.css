@@ -1,0 +1,34 @@
+/* Workstream B: white-paper lead form. Flat: 4px radius on inputs and button only, no shadows, no gradients. */
+.wpf{font-family:var(--sans);color:var(--ink);background:var(--surface);border:1px solid var(--rule);padding:24px;max-width:640px}
+.wpf-req{margin:0 0 16px;font-size:14px;line-height:20px;color:var(--ink-muted)}
+.wpf-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.wpf-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.wpf-field>label{font:600 14px/20px var(--sans);color:var(--ink)}
+.wpf-star{color:var(--err);font-weight:700}
+.wpf input[type="text"],.wpf input[type="email"],.wpf select{width:100%;min-height:44px;padding:10px 12px;font:400 16px/24px var(--sans);color:var(--ink);background:var(--paper);border:1px solid var(--border-strong);border-radius:4px}
+.wpf input[type="text"],.wpf input[type="email"]{appearance:none;-webkit-appearance:none}
+.wpf input::placeholder{color:var(--ink-muted);opacity:1}
+.wpf input:focus-visible,.wpf select:focus-visible,.wpf button:focus-visible,.wpf-check input:focus-visible,.wpf a:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.wpf [aria-invalid="true"]{border-color:var(--err);border-width:2px}
+.wpf-err{font:500 14px/20px var(--sans);color:var(--err)}
+.wpf-alert{margin:0 0 16px;padding:12px 14px;border:1px solid var(--err);border-left-width:4px;background:var(--paper);color:var(--ink);font:500 14px/20px var(--sans)}
+.wpf-alert p{margin:0}.wpf-alert p+p{margin-top:6px}
+.wpf-alert a,.wpf-alt a,.wpf-done a,.wpf-fallback-only a{color:var(--action);text-decoration:underline;text-underline-offset:2px}
+.wpf-check{display:flex;gap:10px;align-items:flex-start;font:400 14px/21px var(--sans);color:var(--ink);cursor:pointer}
+.wpf-check span{font-weight:400}
+.wpf-check input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--action)}
+.wpf-check a{color:var(--action);text-decoration:underline;text-underline-offset:2px}
+.wpf-consent .wpf-star{margin-right:4px}
+.wpf-submit{margin-top:20px;min-height:48px;padding:12px 24px;border:1px solid var(--action);border-radius:4px;background:var(--action);color:var(--on-action);font:700 16px/24px var(--sans);cursor:pointer}
+.wpf-submit:hover{background:var(--action-hover);border-color:var(--action-hover)}
+.wpf-submit:disabled{opacity:.7;cursor:progress}
+.wpf-alt{margin:14px 0 0;font:400 13px/20px var(--sans);color:var(--ink-muted)}
+.wpf-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.wpf-done{border-left:4px solid var(--ok)}
+.wpf-done-msg{margin:0 0 8px;font:600 17px/26px var(--sans)}
+.wpf-fallback-only{font:400 15px/22px var(--sans)}
+@media (min-width:640px){
+  .wpf{padding:28px}
+  .wpf-grid{grid-template-columns:1fr 1fr;column-gap:16px}
+  .wpf-full{grid-column:1/-1}
+}

@@ -16,6 +16,7 @@ import AdSlot from "@/components/AdSlot";
 import AuthorBox from "@/components/AuthorBox";
 import BackToTop from "@/components/BackToTop";
 import InlineRelated from "@/components/InlineRelated";
+import WhitePaperArticle from "@/components/WhitePaperArticle";
 import "@/app/styles/article.css";
 
 export async function generateStaticParams() {
@@ -128,7 +129,7 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
     if (await getPageBySlug(slug)) redirect(`${WP}/${slug}/`);
     notFound();
   }
-  if (isWhitePaper(post)) redirect(`${WP}/${slug}/`);
+  if (isWhitePaper(post)) return <WhitePaperArticle post={post} />; // new 2026 white-paper page (proxy.ts only lets it through with WHITEPAPERS_IN_APP=1)
   const entry = post;
 
   const f = post ? featured(post) : null;
