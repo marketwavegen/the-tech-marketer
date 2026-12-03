@@ -31,6 +31,9 @@ const API = `${WP}/wp-json/wp/v2`;
 const WP_IN_APP = process.env.WHITEPAPERS_IN_APP === "1";
 const WP_ONLY = new Set((process.env.WHITEPAPERS_WP_ONLY ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
 
+// CODED_PAGES: comma separated WordPress page slugs drawn by this app in the new design (components/InfoPage.tsx). Default none.
+const CODED_PAGES = new Set((process.env.CODED_PAGES ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
+
 type Kind = "post" | "white-paper" | "page" | "missing";
 // Best-effort memory cache (5 min). Proxy may run in a fresh instance, so this is only an optimisation.
 const memo = new Map<string, { kind: Kind; at: number }>();
@@ -183,6 +186,7 @@ export async function proxy(req: NextRequest) {
   if (landings[slug]) return NextResponse.next(); // demo landing page built in this app
   if (WP_IN_APP && req.nextUrl.searchParams.get("wp") === "1") return toWordPress(req); // escape hatch: original WordPress page
   const kind = await classify(slug);
+  if (kind === "page" && CODED_PAGES.has(slug.toLowerCase()) && req.nextUrl.searchParams.get("wp") !== "1") return NextResponse.next();
   if (WP_IN_APP && kind === "white-paper" && !WP_ONLY.has(slug.toLowerCase())) return NextResponse.next();
   if (kind === "post" || kind === null) return NextResponse.next();
   if (kind === "missing") return (await originHas(pathname)) ? toWordPress(req) : notFound(req);

@@ -90,7 +90,7 @@ export default function WhitePaperFormClient({ def, slug, originalHref }: { def:
             return (
               <div key={f.name} className="wpf-field wpf-full wpf-consent">
                 <label className="wpf-check">
-                  <input type="checkbox" name={f.name} value={f.value} defaultChecked={f.checked} required aria-required="true" aria-invalid={!!err} aria-describedby={`${uid}-notice${err ? ` ${errId}` : ""}`} />
+                  <input type="checkbox" name={f.name} value={f.value} defaultChecked={false} required aria-required="true" aria-invalid={!!err} aria-describedby={`${uid}-notice${err ? ` ${errId}` : ""}`} />
                   <span>
                     <span className="wpf-star" aria-hidden="true">*</span>
                     <span id={`${uid}-notice`}>{def.notice.map((s, i) => s.href ? <a key={i} href={s.href} target="_blank" rel="noopener">{s.text}</a> : <span key={i}>{s.text}</span>)}</span>

@@ -1,5 +1,6 @@
 // HANDOFF (2026-12-01): Article route. Breadcrumb, kicker, headline, dek, byline (named authors only) with full IST time and "Updated", share row (X, LinkedIn, Facebook, WhatsApp, Reddit, Flipboard, email), 3:2 hero with WordPress caption, contents, body, tags row, author box, newsletter, related.
 // HANDOFF: SEO: NewsArticle + BreadcrumbList JSON-LD, og article times/section/tags, absolute canonical (SITE). LEFT: Key takeaways box (no WordPress field), read titles/descriptions from Rank Math, named authors.
+import InfoPage from "@/components/InfoPage";
 import { notFound, redirect } from "next/navigation";
 import Cover from "@/components/Cover";
 import Link from "next/link";
@@ -115,6 +116,7 @@ function hasAffiliateLinks(html: string): boolean {
   return false;
 }
 
+const CODED_PAGES = new Set((process.env.CODED_PAGES ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
 const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
 
 export default async function Entry({ params }: PageProps<"/[slug]">) {
@@ -126,7 +128,9 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
   // Elementor/MetForm pages here, they only work with WordPress's own scripts.
   const post = await getPostBySlug(slug);
   if (!post) {
-    if (await getPageBySlug(slug)) redirect(`${WP}/${slug}/`);
+    const pg = await getPageBySlug(slug);
+    if (pg && CODED_PAGES.has(slug.toLowerCase())) return <InfoPage page={pg} />; // proxy.ts only lets listed pages through
+    if (pg) redirect(`${WP}/${slug}/`);
     notFound();
   }
   if (isWhitePaper(post)) return <WhitePaperArticle post={post} />; // new 2026 white-paper page (proxy.ts only lets it through with WHITEPAPERS_IN_APP=1)
