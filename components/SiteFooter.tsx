@@ -43,7 +43,7 @@ export default function SiteFooter() {
         <div className="ftr-top">
           <div className="ftr-brand">
             <Link href="/" className="ftr-logo" aria-label="The Tech Marketer, home">
-              <Image src="/logo.png" alt="The Tech Marketer" width={437} height={114} />
+              <Image src="/logo-wordmark.png" alt="The Tech Marketer" width={1284} height={132} />
             </Link>
             <p>Bridging worlds. Your ally in digital excellence.</p>
             {social.length > 0 && (

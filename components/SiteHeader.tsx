@@ -1,5 +1,5 @@
 "use client";
-// HANDOFF (2026-11-19): 2026 design header: utility bar (date, Newsletter, search, theme), real logo (public/logo.png), live menu with submenus, mobile drawer. LEFT: search runs on WordPress (?s=) until the coded frontend has its own search page.
+// HANDOFF (2026-11-19): 2026 design header: utility bar (date, Newsletter, search, theme), real logo (public/logo-wordmark.png, from brand/ttm-wordmark.svg), live menu with submenus, mobile drawer. LEFT: search runs on WordPress (?s=) until the coded frontend has its own search page.
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,7 +50,7 @@ export default function SiteHeader() {
         <div className="wrap">
           <div className="hdr-bar">
             <Link href="/" className="logo-link" aria-label="The Tech Marketer, home">
-              <Image className="logo-img" src="/logo.png" alt="The Tech Marketer" width={437} height={114} priority />
+              <Image className="logo-img" src="/logo-wordmark.png" alt="The Tech Marketer" width={1284} height={132} priority />
             </Link>
 
             <nav aria-label="Main menu" className="desktop-nav">
