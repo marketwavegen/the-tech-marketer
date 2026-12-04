@@ -6,6 +6,7 @@ import SiteFooter from "@/components/SiteFooter";
 import ConsentBar from "@/components/ConsentBar";
 import Script from "next/script";
 import "./globals.css";
+import { WP } from "@/lib/wp";
 
 const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
 const sans = Libre_Franklin({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
@@ -34,11 +35,14 @@ const themeScript = `try{var t=localStorage.getItem('ttm-theme');if(!t){t=matchM
 // choice (cookie ttm_consent) synchronously. Loads no external code by itself.
 const consentScript = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});try{var m=document.cookie.match(/(?:^|; )ttm_consent=([^;]*)/);if(m){var c=JSON.parse(decodeURIComponent(m[1]));if(c&&c.v===1&&typeof c.t==='number'&&Date.now()-c.t<31536000000){var a=c.advertising?'granted':'denied',n=c.analytics?'granted':'denied';gtag('consent','update',{ad_storage:a,ad_user_data:a,ad_personalization:a,analytics_storage:n})}}}catch(e){}`;
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const WP_ORIGIN = new URL(WP).origin;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
+        {/* Cover images come straight from WordPress's uploads: open that connection early (saves the DNS + TLS wait on the main image). */}
+        <link rel="preconnect" href={WP_ORIGIN} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script dangerouslySetInnerHTML={{ __html: consentScript }} />
       </head>

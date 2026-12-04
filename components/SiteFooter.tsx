@@ -1,6 +1,6 @@
 // HANDOFF (2026-11-19): Footer with the real live-site links (HANDOFF.md section 7). Links to WordPress pages point at the live site until the routing layer passes them through.
 import Link from "next/link";
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element */
 import { CookieSettingsButton } from "@/components/ConsentBar";
 import { SOCIAL, POLICY_LINKS } from "@/lib/site";
 
@@ -43,7 +43,7 @@ export default function SiteFooter() {
         <div className="ftr-top">
           <div className="ftr-brand">
             <Link href="/" className="ftr-logo" aria-label="The Tech Marketer, home">
-              <Image src="/logo-wordmark.png" alt="The Tech Marketer" width={1284} height={132} />
+              <img src="/logo-wordmark.webp" alt="The Tech Marketer" width={623} height={64} loading="lazy" decoding="async" />
             </Link>
             <p>Bridging worlds. Your ally in digital excellence.</p>
             {social.length > 0 && (
