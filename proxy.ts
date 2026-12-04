@@ -34,7 +34,7 @@ const WP_ONLY = new Set((process.env.WHITEPAPERS_WP_ONLY ?? "").split(",").map((
 // CODED_PAGES: comma separated WordPress page slugs drawn by this app in the new design (components/InfoPage.tsx). Default none.
 const CODED_PAGES = new Set((process.env.CODED_PAGES ?? "").split(",").map((x) => x.trim().toLowerCase()).filter(Boolean));
 
-type Kind = "post" | "white-paper" | "page" | "missing";
+type Kind = "post" | "white-paper" | "page" | "front" | "missing";
 // Best-effort memory cache (5 min). Proxy may run in a fresh instance, so this is only an optimisation.
 // Kept on globalThis so /api/revalidate (same server process) can forget a slug when WordPress publishes or edits it.
 // Known kinds are remembered 1 hour, "missing" only 5 minutes (a new post may appear at that address).
@@ -74,9 +74,12 @@ async function classify(slug: string): Promise<Kind | null> {
     kind = posts[0].categories.includes(wpId) ? "white-paper" : /data-elementor-type|elementor-element|elementor-widget/.test(html) ? "page" : "post";
   }
   else {
-    const pages = await json<unknown[]>(`${API}/pages?slug=${s}&_fields=id`);
+    const pages = await json<{ link?: string }[]>(`${API}/pages?slug=${s}&_fields=id,link`);
     if (pages === null) return null;
-    kind = pages.length ? "page" : "missing";
+    // The page WordPress uses as its static front page (e.g. /business-home-5/): WordPress answers its slug with a 301
+    // to its own home, which in rewrite mode would send visitors to the WordPress host. Send them to our homepage.
+    const front = (() => { try { return new URL(pages[0]?.link ?? "x:").pathname === "/"; } catch { return false; } })();
+    kind = pages.length ? (front ? "front" : "page") : "missing";
   }
   memo.set(slug, { kind, at: Date.now() });
   return kind;
@@ -192,6 +195,7 @@ export async function proxy(req: NextRequest) {
   if (kind === "page" && CODED_PAGES.has(slug.toLowerCase()) && req.nextUrl.searchParams.get("wp") !== "1") return NextResponse.next();
   if (WP_IN_APP && kind === "white-paper" && !WP_ONLY.has(slug.toLowerCase())) return NextResponse.next();
   if (kind === "post" || kind === null) return NextResponse.next();
+  if (kind === "front") return NextResponse.redirect(new URL("/", req.nextUrl), 301);
   if (kind === "missing") return (await originHas(pathname)) ? toWordPress(req) : notFound(req);
   return toWordPress(req); // page or white paper
 }
