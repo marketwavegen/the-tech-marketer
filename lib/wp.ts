@@ -1,7 +1,7 @@
 // HANDOFF (2026-11-19): WordPress REST fetchers (cached with 'use cache'). DONE: posts, pages, categories, white-paper helpers (isWhitePaper, postHref).
 // HANDOFF (2026-11-19): LEFT: authors (REST returns only 'thetechmarketer'), Most Read (needs analytics data), search, draft preview, Rank Math SEO head (getHead) so titles/canonicals/schema match the live site exactly.
 // HANDOFF (2026-11-19): WP_URL env var can point this at a staging WordPress.
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 // WordPress stays the CMS. Change this to a staging WP URL if needed.
 export const WP = process.env.WP_URL ?? "https://thetechmarketer.com";
@@ -36,14 +36,18 @@ export type Post = {
 export const FIELDS = "id,slug,date,date_gmt,modified,modified_gmt,title,excerpt,content,categories,tags,sticky,_embedded,_links";
 
 export async function wp<T>(path: string): Promise<{ data: T; total: number }> {
+  // Network errors and 5xx throw: inside "use cache" a throw is not stored, so a WordPress hiccup keeps serving the last
+  // good copy instead of caching an empty page. 4xx (e.g. a page number past the end) is a real "nothing here".
   const res = await fetch(`${API}${path}`);
+  if (res.status >= 500) throw new Error(`WordPress ${res.status} for ${path}`);
   if (!res.ok) return { data: [] as unknown as T, total: 0 };
   return { data: (await res.json()) as T, total: Number(res.headers.get("x-wp-total") ?? 0) };
 }
 
 export async function getLatestPosts(perPage = 12, category?: number) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("wp");
   const cat = category ? `&categories=${category}` : "";
   const { data } = await wp<Post[]>(`/posts?per_page=${perPage}&_embed=1&_fields=${FIELDS}${cat}`);
   return data;
@@ -52,35 +56,40 @@ export async function getLatestPosts(perPage = 12, category?: number) {
 // One page of a category, plus the total from WordPress (for pagination).
 export async function getCategoryPage(category: number, page = 1, perPage = 12) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("wp");
   const { data, total } = await wp<Post[]>(`/posts?per_page=${perPage}&page=${page}&categories=${category}&_embed=1&_fields=${FIELDS}`);
   return { posts: data, total, pages: Math.max(1, Math.ceil(total / perPage)) };
 }
 
 export async function getPostBySlug(slug: string) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("article");
+  cacheTag("wp");
   const { data } = await wp<Post[]>(`/posts?slug=${encodeURIComponent(slug)}&_embed=1&_fields=${FIELDS}`);
   return data[0] ?? null;
 }
 
 export async function getPageBySlug(slug: string) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("article");
+  cacheTag("wp");
   const { data } = await wp<Post[]>(`/pages?slug=${encodeURIComponent(slug)}&_fields=id,slug,date,modified,title,excerpt,content`);
   return data[0] ?? null;
 }
 
 export async function getCategories() {
   "use cache";
-  cacheLife("hours");
+  cacheLife("article");
+  cacheTag("wp");
   const { data } = await wp<Term[]>(`/categories?per_page=100&orderby=count&order=desc&hide_empty=true&_fields=id,name,slug,count`);
   return data;
 }
 
 export async function getCategoryBySlug(slug: string) {
   "use cache";
-  cacheLife("hours");
+  cacheLife("article");
+  cacheTag("wp");
   const { data } = await wp<Term[]>(`/categories?slug=${encodeURIComponent(slug)}&_fields=id,name,slug,count`);
   return data[0] ?? null;
 }
@@ -120,7 +129,8 @@ export function featured(p: Post): Cover | null {
 
 export async function getLatestByCategorySlug(slug: string, perPage = 5) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("wp");
   const cat = await getCategoryBySlug(slug);
   if (!cat) return [];
   const { data } = await wp<Post[]>(`/posts?per_page=${perPage}&categories=${cat.id}&_embed=1&_fields=${FIELDS}`);
@@ -222,7 +232,8 @@ export function postTags(p: Post): Term[] {
 // Empty until an editor marks some; the homepage hides the block then.
 export async function getEditorsPicks(n = 4) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("wp");
   const { data: sticky } = await wp<Post[]>(`/posts?sticky=true&per_page=${n}&_embed=1&_fields=${FIELDS}`);
   if (sticky.length) return sticky;
   const { data: tag } = await wp<{ id: number }[]>(`/tags?slug=editors-pick&_fields=id`);

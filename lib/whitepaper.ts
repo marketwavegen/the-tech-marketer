@@ -1,7 +1,7 @@
 // HANDOFF (2026-12-02): White-paper article helpers (workstream A). Reads the Elementor markup WordPress stores for a
 // white paper and returns clean article blocks (headings, paragraphs, lists, images, tables, quotes). The MetForm lead
 // form, scripts, styles and unknown widgets are dropped; the lead form is drawn by components/WhitePaperForm.tsx.
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { wp, FIELDS, strip, type Post } from "@/lib/wp";
 
 // Elementor widgets whose content is article text. Everything else (forms, buttons, shortcodes, HTML, videos...) is skipped
@@ -131,7 +131,8 @@ export function parseWhitePaper(html: string): WhitePaperBody {
 // Newest white papers other than this one (for the "More white papers" strip).
 export async function getMoreWhitePapers(excludeId: number, n = 3) {
   "use cache";
-  cacheLife("minutes");
+  cacheLife("content");
+  cacheTag("wp");
   const { data: cat } = await wp<{ id: number }[]>(`/categories?slug=white-paper&_fields=id`);
   if (!cat[0]) return [];
   const { data } = await wp<Post[]>(`/posts?categories=${cat[0].id}&per_page=${n + 1}&exclude=${excludeId}&_embed=1&_fields=${FIELDS}`);

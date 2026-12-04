@@ -4,6 +4,14 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   cacheComponents: true,
+  // WordPress data is refreshed in the background, so visitors almost never wait for WordPress. WordPress also calls
+  // /api/revalidate on publish/update (tag "wp"), so edits show within seconds.
+  //   content: lists (home, categories, topics): refresh every 5 min, kept up to 7 days if nobody visits.
+  //   article: single posts and pages: refresh every hour, kept up to 30 days.
+  cacheLife: {
+    content: { stale: 300, revalidate: 300, expire: 7 * 86400 },
+    article: { stale: 300, revalidate: 3600, expire: 30 * 86400 },
+  },
   partialPrefetching: true,
   // Same URL shape as WordPress: /post-slug/
   trailingSlash: true,

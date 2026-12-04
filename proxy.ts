@@ -36,7 +36,10 @@ const CODED_PAGES = new Set((process.env.CODED_PAGES ?? "").split(",").map((x) =
 
 type Kind = "post" | "white-paper" | "page" | "missing";
 // Best-effort memory cache (5 min). Proxy may run in a fresh instance, so this is only an optimisation.
-const memo = new Map<string, { kind: Kind; at: number }>();
+// Kept on globalThis so /api/revalidate (same server process) can forget a slug when WordPress publishes or edits it.
+// Known kinds are remembered 1 hour, "missing" only 5 minutes (a new post may appear at that address).
+const g = globalThis as unknown as { __ttmKind?: Map<string, { kind: Kind; at: number }> };
+const memo = (g.__ttmKind ??= new Map());
 let whitePaperId: number | null = null;
 
 async function json<T>(url: string): Promise<T | null> {
@@ -58,7 +61,7 @@ async function getWhitePaperId() {
 
 async function classify(slug: string): Promise<Kind | null> {
   const hit = memo.get(slug);
-  if (hit && Date.now() - hit.at < 300_000) return hit.kind;
+  if (hit && Date.now() - hit.at < (hit.kind === "missing" ? 300_000 : 3_600_000)) return hit.kind;
   const wpId = await getWhitePaperId();
   const s = encodeURIComponent(slug);
   // `content` is requested only to spot posts built with Elementor (15 of 2,316 on 2026-12-01): their markup needs

@@ -3,7 +3,7 @@
 // <head> of the live WordPress page and keeps only what Rank Math wrote. Returns null on any failure.
 // To switch to the REST endpoint later, enable Rank Math > General Settings > Others > Headless support and change
 // fetchHead() only.
-import { cacheLife } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import type { Metadata } from "next";
 
 const LIVE = process.env.WP_URL ?? "https://thetechmarketer.com"; // where the head is read from
@@ -104,7 +104,8 @@ async function fetchHead(path: string): Promise<RankMathHead | null> {
 // path: "/post-slug/" (leading and trailing slash, as the live URL).
 export async function getRankMathHead(path: string): Promise<RankMathHead | null> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("article");
+  cacheTag("wp");
   if (!/^\/[A-Za-z0-9\-_%/]*$/.test(path)) return null;
   return fetchHead(path);
 }
