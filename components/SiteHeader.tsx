@@ -51,6 +51,7 @@ export default function SiteHeader() {
           <div className="hdr-bar">
             <Link href="/" className="logo-link" aria-label="The Tech Marketer, home">
               <img className="logo-img" src="/logo-wordmark.webp" alt="The Tech Marketer" width={623} height={64} decoding="async" />
+              <span className="logo-tag" aria-hidden="true">Bridging worlds.<br />Your ally in digital excellence</span>
             </Link>
 
             <nav aria-label="Main menu" className="desktop-nav">

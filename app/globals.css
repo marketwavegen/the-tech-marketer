@@ -56,9 +56,11 @@ img{max-width:100%}
 .util-right{display:flex;align-items:center;gap:6px}
 .hdr{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--rule)}
 .hdr-bar{display:flex;align-items:center;gap:8px;height:60px}
-.logo-link{display:inline-flex;align-items:center;margin-right:auto;flex:none}
+.logo-link{display:inline-flex;flex-direction:column;align-items:center;margin-right:auto;flex:none}
 .logo-img{height:22px;width:auto;display:block}
-[data-theme="dark"] .logo-img{background:#ffffff;border-radius:4px;padding:6px 8px;box-sizing:content-box;height:20px}
+[data-theme="dark"] .logo-link{background:#ffffff;border-radius:4px;padding:4px 8px}[data-theme="dark"] .logo-img{height:20px}
+/* Logo tagline (owner 2026-12-08: restore it). Text, not image: sharp at any size; always dark on the white logo box. */
+.logo-tag{display:block;margin-top:3px;font:600 7px/9px var(--sans);letter-spacing:1.5px;text-transform:uppercase;text-align:center;white-space:nowrap;color:#101214}
 .icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:4px;border:0;background:transparent;color:var(--ink);cursor:pointer}
 .icon-btn:hover{background:var(--surface-2)}
 .i-sun{display:none}[data-theme="dark"] .i-sun{display:block}[data-theme="dark"] .i-moon{display:none}
@@ -140,7 +142,7 @@ img{max-width:100%}
 .ftr .wrap{padding-block:40px 24px}
 .ftr-top{display:grid;gap:28px}
 .ftr-brand p{margin:12px 0 0}
-.ftr-logo{display:inline-block;background:#ffffff;border-radius:4px;padding:6px 8px}
+.ftr-logo{display:inline-flex;flex-direction:column;align-items:center;background:#ffffff;border-radius:4px;padding:6px 8px}
 .ftr-logo img{display:block;height:22px;width:auto}
 .ftr h2{font:700 12px var(--sans);letter-spacing:1px;text-transform:uppercase;color:var(--band-dark-ink);margin:0 0 10px}
 .ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -265,6 +267,7 @@ img{max-width:100%}
   .hdr-bar{height:72px;gap:12px}
   .logo-img{height:28px}
   [data-theme="dark"] .logo-img{height:26px}
+  .hdr .logo-tag{font-size:9px;line-height:11px;letter-spacing:2px}
   .logo-link{margin-right:20px}
   .menu-btn{display:none}.mnav{display:none!important}
   .desktop-nav{display:block;margin-right:auto}

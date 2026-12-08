@@ -44,8 +44,8 @@ export default function SiteFooter() {
           <div className="ftr-brand">
             <Link href="/" className="ftr-logo" aria-label="The Tech Marketer, home">
               <img src="/logo-wordmark.webp" alt="The Tech Marketer" width={623} height={64} loading="lazy" decoding="async" />
+              <span className="logo-tag" aria-hidden="true">Bridging worlds.<br />Your ally in digital excellence</span>
             </Link>
-            <p>Bridging worlds. Your ally in digital excellence.</p>
             {social.length > 0 && (
               <ul className="ftr-social" aria-label="Follow us">
                 {social.map(([name, url]) => <li key={name}><a href={url} rel="noopener" style={{ textTransform: "capitalize" }}>{name}</a></li>)}
