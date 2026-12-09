@@ -6,12 +6,14 @@ import Cover from "@/components/Cover";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getLatestPosts, getPostBySlug, getPageBySlug, strip, summary, featured, readingTime, primaryCategory, isWhitePaper, withToc, WP, SITE, authorName, stamp, wasUpdated, photoCaption, postTags } from "@/lib/wp";
-import { RankedItem } from "@/components/PostCard";
+import { GridCard, SmallItem, BlockHead } from "@/components/classic/Cards";
+import HostingerAd from "@/components/classic/HostingerAd";
+import RssBox from "@/components/classic/RssBox";
+import { FEEDS } from "@/lib/rss";
 import ShareRow from "@/components/ShareRow";
 import { getRankMathHead, rankMathMetadata } from "@/lib/rankmath";
 import { landings } from "@/lib/landings";
 import LandingPage from "@/components/Landing";
-import PostRow from "@/components/PostRow";
 import Newsletter from "@/components/Newsletter";
 import AdSlot from "@/components/AdSlot";
 import AuthorBox from "@/components/AuthorBox";
@@ -184,41 +186,46 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
 
   return (
     <div className="wrap">
-      <div className="art-wrap">
-        <article className="article">
-          {post && (
-            <nav className="crumbs" aria-label="Breadcrumb">
-              <Link href="/">Home</Link><span aria-hidden="true">/</span>
-              {cat ? <Link href={`/category/${cat.slug}/`}>{cat.name}</Link> : <span>Article</span>}
-            </nav>
-          )}
-          {cat && <Link href={`/category/${cat.slug}/`} className="kicker">{cat.name}</Link>}
-          <h1>{strip(entry.title.rendered, 300)}</h1>
-          {showDek && <p className="dek">{dek}</p>}
-          {post && (
-            <div className="byline">
+      {/* Owner 2026-12-09: layout from the study of the old single-post page: full-width title block (category, big
+          headline, author + date left, share right), then story column + sidebar with the Latest News feed and the
+          Hostinger ad. Kept from the new build: breadcrumbs, reading time, table of contents, related stories, schema. */}
+      <header className="c-single-head">
+        {post && (
+          <nav className="crumbs" aria-label="Breadcrumb">
+            <Link href="/">Home</Link><span aria-hidden="true">/</span>
+            {cat ? <Link href={`/category/${cat.slug}/`}>{cat.name}</Link> : <span>Article</span>}
+          </nav>
+        )}
+        {cat && <Link href={`/category/${cat.slug}/`} className="c-cat">{cat.name}</Link>}
+        <h1>{strip(entry.title.rendered, 300)}</h1>
+        {post && (
+          <div className="c-single-meta">
+            <div className="c-author">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/icon.png" alt="" width={42} height={42} />
               <div>
-                <div className="who">
-                  <span>By <strong>{authorLabel}</strong></span>
-                  <span aria-hidden="true">·</span>
-                  <span>{readingTime(post.content.rendered)} min read</span>
-                </div>
-                <div className="stamp">
-                  <span>Published <time dateTime={post.date_gmt ? post.date_gmt + "Z" : post.date}>{stamp(post.date)}</time></span>
-                  {wasUpdated(post) && <span>Updated <time dateTime={post.modified_gmt + "Z"}>{stamp(post.modified)}</time></span>}
-                </div>
+                <strong>{authorLabel}</strong>
+                <span>Published <time dateTime={post.date_gmt ? post.date_gmt + "Z" : post.date}>{stamp(post.date)}</time></span>
+                {wasUpdated(post) && <span> · Updated <time dateTime={post.modified_gmt + "Z"}>{stamp(post.modified)}</time></span>}
+                <span> · {readingTime(post.content.rendered)} min read</span>
               </div>
-              <ShareRow url={url} title={title} />
             </div>
-          )}
+            <ShareRow url={url} title={title} />
+          </div>
+        )}
+      </header>
+
+      <div className="c-single">
+        <article className="article">
+          {showDek && <p className="dek">{dek}</p>}
           {f && (
             <figure className="hero">
-              <Cover f={f} className="img-32" sizes="(max-width:760px) 100vw, 680px" priority />
+              <Cover f={f} className="img-32" sizes="(max-width:1000px) 100vw, 860px" priority />
               {caption && <figcaption>{caption}</figcaption>}
             </figure>
           )}
           {toc.length > 2 && (
-            <details className="toc-m">
+            <details className="toc-m toc-open">
               <summary>In this article <Chevron /></summary>
               {tocList}
             </details>
@@ -244,31 +251,27 @@ export default async function Entry({ params }: PageProps<"/[slug]">) {
             </nav>
           )}
           {post && <AuthorBox name={named} />}
-          {post && <Newsletter />}
           {related.length > 0 && (
-            <section className="related" aria-labelledby="rel-h">
-              <h2 id="rel-h" className="sec-title">Related stories</h2>
-              {related.map((p) => <PostRow key={p.id} p={p} />)}
+            <section className="c-related" aria-labelledby="rel-h">
+              <BlockHead title="You Might Also Like" />
+              <div className="c-g c-g3">{related.map((p) => <GridCard key={p.id} p={p} size="s" sizes="(max-width:700px) 100vw, 280px" />)}</div>
             </section>
           )}
+          {post && <Newsletter />}
           <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         </article>
 
         {post && (
-          <aside className="art-rail" aria-label="Article tools">
-            <div className="sticky">
-              {toc.length > 2 && (
-                <nav aria-labelledby="toc-h" className="rail-block">
-                  <h2 id="toc-h" className="sec-title">In this article</h2>
-                  <div style={{ marginTop: 10 }}>{tocList}</div>
-                </nav>
+          <aside className="c-side" aria-label="Sidebar">
+            <RssBox url={FEEDS.verge} max={5} />
+            <div className="c-sticky">
+              <HostingerAd variant="box" />
+              {mostRead.length > 0 && (
+                <section style={{ marginTop: 28 }} aria-labelledby="side-latest-h">
+                  <h2 id="side-latest-h" className="c-widget-h">Latest Stories</h2>
+                  {mostRead.slice(0, 4).map((p) => <SmallItem key={p.id} p={p} />)}
+                </section>
               )}
-              <section className="rail-block" aria-labelledby="amr-h">
-                <h2 id="amr-h" className="sec-title">Most Read</h2>
-                <p className="note">Sample order — ranking will come from site analytics</p>
-                <ol className="most">{mostRead.map((p) => <RankedItem key={p.id} p={p} />)}</ol>
-              </section>
-              <AdSlot slot="rail" />
             </div>
           </aside>
         )}

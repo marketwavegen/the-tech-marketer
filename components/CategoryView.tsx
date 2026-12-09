@@ -1,9 +1,14 @@
+// HANDOFF (2026-12-09): news categories use the old site's header (title left, category cover right on a dot pattern),
+// a 3-across grid with excerpts and the wide Hostinger strip after the first six (study of the old category page).
 // HANDOFF (2026-11-19): Category listing + White-paper library (2026 design). Page links use the WordPress shape /category/<slug>/page/<n>/ so URLs stay identical. Library search filters the papers on this page only (no site search yet).
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategoryBySlug, getCategoryPage, type Term } from "@/lib/wp";
-import { LeadStory } from "@/components/PostCard";
-import PostRow from "@/components/PostRow";
+/* eslint-disable @next/next/no-img-element */
+import { GridCard } from "@/components/classic/Cards";
+import HostingerAd from "@/components/classic/HostingerAd";
+import { categoryCover } from "@/lib/categoryCovers";
+import { featured } from "@/lib/wp";
 import WhitePaperCard, { WhitePaperFeatured } from "@/components/WhitePaperCard";
 import LibrarySearch from "@/components/LibrarySearch";
 
@@ -54,17 +59,32 @@ export default async function CategoryView({ slug, page }: { slug: string; page:
     );
   }
 
-  const [lead, ...rest] = posts;
+  const cover = categoryCover(c.slug) ?? featured(posts[0])?.src ?? null;
+  const top = posts.slice(0, 6);
+  const rest = posts.slice(6);
   return (
-    <div className="wrap cat-list">
-      <header className="page-head">
-        <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{c.name}</span></nav>
-        <h1>{c.name}</h1>
-        <p className="count">{c.count.toLocaleString("en-US")} stories{page > 1 ? ` · page ${page} of ${pages}` : ""}</p>
+    <>
+      <header className="c-cat-head">
+        <div className="wrap">
+          <div>
+            <nav className="crumbs" aria-label="Breadcrumb"><Link href="/">Home</Link><span aria-hidden="true">/</span><span>{c.name}</span></nav>
+            <h1>{c.name}</h1>
+            <p>{c.count.toLocaleString("en-US")} stories{page > 1 ? ` · page ${page} of ${pages}` : ""}</p>
+          </div>
+          {cover && <div className="c-cat-cover"><img src={cover} alt="" width={615} height={410} decoding="async" fetchPriority="high" /></div>}
+        </div>
       </header>
-      {page === 1 && lead ? <LeadStory p={lead} /> : null}
-      <div style={{ marginTop: 16, maxWidth: 860 }}>{(page === 1 ? rest : posts).map((p) => <PostRow key={p.id} p={p} />)}</div>
-      <Pager c={c} page={page} pages={pages} />
-    </div>
+      <div className="wrap">
+        <section className="c-sec" aria-labelledby="cat-top-h">
+          <div className="c-bh"><h2 id="cat-top-h"><span className="c-bh-dot" aria-hidden="true" />{page === 1 ? `Top ${c.name} News` : `${c.name} News`}</h2></div>
+          <div className="c-g c-g3">{top.map((p, n) => <GridCard key={p.id} p={p} size="m" excerpt={130} priority={n < 3} sizes="(max-width:700px) 100vw, 400px" />)}</div>
+        </section>
+      </div>
+      <HostingerAd variant="wide" />
+      <div className="wrap">
+        {rest.length > 0 && <section className="c-sec c-g c-g3" aria-label={`More ${c.name} news`}>{rest.map((p) => <GridCard key={p.id} p={p} size="m" excerpt={130} sizes="(max-width:700px) 100vw, 400px" />)}</section>}
+        <Pager c={c} page={page} pages={pages} />
+      </div>
+    </>
   );
 }

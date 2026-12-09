@@ -1,15 +1,18 @@
 // HANDOFF (2026-11-19): Root layout, re-skinned to the 2026 design: Source Serif 4 + Libre Franklin via next/font, theme script (no flash), header, real footer. Pages wrap their own content (full-width bands need it). LEFT: consent bar, AdSense slots, Tag Manager.
 import type { Metadata, Viewport } from "next";
-import { Source_Serif_4, Libre_Franklin } from "next/font/google";
+import { Oswald, Montserrat } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ConsentBar from "@/components/ConsentBar";
 import Script from "next/script";
 import "./globals.css";
+import "./styles/classic.css";
 import { WP } from "@/lib/wp";
 
-const serif = Source_Serif_4({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
-const sans = Libre_Franklin({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// Owner 2026-12-09: back to the old site's look: Oswald for headlines, Montserrat for text (the old Foxiz theme fonts).
+// --font-serif keeps its name so every heading rule picks up Oswald without renaming.
+const serif = Oswald({ subsets: ["latin"], variable: "--font-serif", display: "swap" });
+const sans = Montserrat({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITE_URL ?? "https://thetechmarketer.com"),

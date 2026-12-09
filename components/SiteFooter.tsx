@@ -1,4 +1,5 @@
-// HANDOFF (2026-11-19): Footer with the real live-site links (HANDOFF.md section 7). Links to WordPress pages point at the live site until the routing layer passes them through.
+// HANDOFF (2026-12-09): Footer in the OLD site's layout: logo + mission line, then Advertise / Top Categories / Legal /
+// Find Us on Socials, same links as the live footer (checked 2026-12-09), then the copyright bar.
 import Link from "next/link";
 /* eslint-disable @next/next/no-img-element */
 import { CookieSettingsButton } from "@/components/ConsentBar";
@@ -6,7 +7,7 @@ import { SOCIAL, POLICY_LINKS } from "@/lib/site";
 
 type L = { label: string; href: string; wp?: boolean };
 const cols: { title: string; links: L[] }[] = [
-  { title: "Work with us", links: [
+  { title: "Advertise", links: [
     // Hrefs checked against the live footer 2026-11-19: these four all go to Contact Us there.
     { label: "Advertise With Us", href: "/contact-us/", wp: true },
     // Live site links this to "#" (dead). Points at the homepage sign-up band instead.
@@ -15,7 +16,7 @@ const cols: { title: string; links: L[] }[] = [
     { label: "Brand Collaborations", href: "/contact-us/", wp: true },
     { label: "Press Enquiries", href: "/contact-us/", wp: true },
   ] },
-  { title: "Topics", links: [
+  { title: "Top Categories", links: [
     { label: "Artificial Intelligence", href: "/category/artificial-intelligence/" },
     { label: "Technology", href: "/category/technology/" },
     { label: "Business", href: "/category/business/" },
@@ -25,7 +26,7 @@ const cols: { title: string; links: L[] }[] = [
     { label: "Sports", href: "/category/sports/" },
     { label: "White Paper", href: "/category/white-paper/" },
   ] },
-  { title: "Company", links: [
+  { title: "Legal", links: [
     { label: "About Us", href: "/about-us/", wp: true },
     { label: "Contact Us", href: "/contact-us/", wp: true },
     { label: "Privacy Policy", href: "/privacy-policy/", wp: true },
@@ -43,14 +44,9 @@ export default function SiteFooter() {
         <div className="ftr-top">
           <div className="ftr-brand">
             <Link href="/" className="ftr-logo" aria-label="The Tech Marketer, home">
-              <img src="/logo-wordmark.webp" alt="The Tech Marketer" width={623} height={64} loading="lazy" decoding="async" />
-              <span className="logo-tag" aria-hidden="true">Bridging worlds.<br />Your ally in digital excellence</span>
+              <img src="/ttm-mainlogo.png" alt="The Tech Marketer" width={437} height={114} loading="lazy" decoding="async" />
             </Link>
-            {social.length > 0 && (
-              <ul className="ftr-social" aria-label="Follow us">
-                {social.map(([name, url]) => <li key={name}><a href={url} rel="noopener" style={{ textTransform: "capitalize" }}>{name}</a></li>)}
-              </ul>
-            )}
+            <p className="ftr-about">We influence 20 million users and is the number one business and technology news network on the planet.</p>
           </div>
           {cols.map((c) => (
             <nav key={c.title} aria-label={c.title}>
@@ -58,9 +54,15 @@ export default function SiteFooter() {
               <ul>{c.links.map((l) => <li key={l.label}>{l.wp ? <a href={l.href}>{l.label}</a> : <Link href={l.href}>{l.label}</Link>}</li>)}</ul>
             </nav>
           ))}
+          {social.length > 0 && (
+            <nav aria-label="Find Us on Socials">
+              <h2>Find Us on Socials</h2>
+              <ul>{social.map(([name, url]) => <li key={name}><a href={url} target="_blank" rel="noopener">{name === "linkedin" ? "LinkedIn" : "Instagram"}</a></li>)}</ul>
+            </nav>
+          )}
         </div>
         <div className="ftr-bottom">
-          <span>© 2026 The Tech Marketer. All rights reserved.</span>
+          <span>© The Tech Marketer. All Rights Reserved.</span>
           {policies.length > 0 && (
             <ul className="ftr-policies" aria-label="Policies">
               {policies.map((l) => <li key={l.label}><a href={l.href}>{l.label}</a></li>)}
