@@ -9,6 +9,7 @@ import WhitePaperCard from "@/components/WhitePaperCard";
 import WhitePaperForm from "@/components/WhitePaperForm";
 import { SITE, featured, readingTime, splitSponsor, stamp, summary, type Post } from "@/lib/wp";
 import { getMoreWhitePapers, parseWhitePaper } from "@/lib/whitepaper";
+import { downloadLink, parseForm } from "@/lib/whitepaperForm";
 import "@/app/styles/whitepaper-article.css";
 
 const Chevron = () => <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>;
@@ -30,6 +31,7 @@ export default async function WhitePaperArticle({ post }: { post: Post }) {
   const body = parseWhitePaper(post.content.rendered);
   const dek = summary(post.excerpt.rendered.replace(/^\s*<p>\s*Introduction\s*/i, "<p>"), 260);
   const more = await getMoreWhitePapers(post.id, 3);
+  const getIt = parseForm(post.content.rendered) !== null || downloadLink(post.content.rendered) !== null; // form or download button
   const cut = body.ok ? introEnd(body.blocks) : 0;
   const mins = body.ok ? readingTime(body.blocks.join(" ")) : null;
   const iso = post.date_gmt ? post.date_gmt + "Z" : post.date;
@@ -93,10 +95,10 @@ export default async function WhitePaperArticle({ post }: { post: Post }) {
           {body.ok && prose(body.blocks.slice(0, cut))}
         </div>
 
-        <aside className="wpa-panel" id="get-white-paper" aria-labelledby="wpa-form-h">
-          <h2 id="wpa-form-h" className="wpa-panel-h">Get the white paper</h2>
-          {sponsor && <p className="wpa-panel-by">Provided by {sponsor}</p>}
-          <WhitePaperForm post={post} />
+        <aside className="wpa-panel" id="get-white-paper" aria-labelledby={getIt ? "wpa-form-h" : undefined} aria-label={getIt ? undefined : "In this white paper"}>
+          {getIt && <h2 id="wpa-form-h" className="wpa-panel-h">Get the white paper</h2>}
+          {getIt && sponsor && <p className="wpa-panel-by">Provided by {sponsor}</p>}
+          {getIt && <WhitePaperForm post={post} />}
           {toc && (
             <nav className="wpa-toc" aria-label="In this white paper">
               <h2 className="sec-title">In this white paper</h2>

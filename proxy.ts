@@ -14,7 +14,6 @@
 // WP_PASSTHROUGH=redirect (default, prototype): 308 to the live site.
 // WP_PASSTHROUGH=rewrite (production): serve WordPress from WP_ORIGIN_URL under the same domain, so URLs never change.
 // LEFT: in production WP_ORIGIN_URL must be a separate origin for WordPress (e.g. a wp. subdomain), or rewrite loops.
-import { parseForm } from "@/lib/whitepaperForm";
 import { NextResponse, type NextRequest } from "next/server";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -60,15 +59,7 @@ async function getWhitePaperId() {
   return whitePaperId;
 }
 
-// Owner 2026-12-08: white papers without a MetForm form the new page can draw (157 of 346 on 2026-12-05: old Formidable
-// or link-only papers, plus one MetForm the parser does not read) stay on their original WordPress page, as they were.
-// When the REST content carries the form template, parseForm decides. Some WordPress installs (seen on the test copy)
-// return the MetForm shortcode box empty; the marker alone then still counts as a MetForm paper.
-function hasCodedForm(html: string) {
-  if (html.includes("mf-template")) return parseForm(html) !== null;
-  return /mf-form-shortcode|mf-form-wrapper|elementor-widget-metform/.test(html);
-}
-
+// Owner 2026-12-09: EVERY white paper uses the new design (2026-12-08 rule that sent formless papers to WordPress removed).
 async function classify(slug: string): Promise<Kind | null> {
   const hit = memo.get(slug);
   if (hit && Date.now() - hit.at < (hit.kind === "missing" ? 300_000 : 3_600_000)) return hit.kind;
@@ -81,7 +72,7 @@ async function classify(slug: string): Promise<Kind | null> {
   let kind: Kind;
   if (posts.length) {
     const html = posts[0].content?.rendered ?? "";
-    kind = posts[0].categories.includes(wpId) ? (hasCodedForm(html) ? "white-paper" : "page") : /data-elementor-type|elementor-element|elementor-widget/.test(html) ? "page" : "post";
+    kind = posts[0].categories.includes(wpId) ? "white-paper" : /data-elementor-type|elementor-element|elementor-widget/.test(html) ? "page" : "post";
   }
   else {
     const pages = await json<{ link?: string }[]>(`${API}/pages?slug=${s}&_fields=id,link`);

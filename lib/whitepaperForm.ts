@@ -113,6 +113,33 @@ export function parseForm(html: string): FormDef | null {
   return { formId, fields, notice, button };
 }
 
+/**
+ * Older white papers have no lead form, only a download button (59 of 346 on 2026-12-09: an Elementor or block button
+ * linking to a PDF/Word file in wp-content/uploads or /whitepapers/). Returns that link, made relative when it points at
+ * this site (the proxy passes dotted file paths to WordPress, so the file is served from the same address), else as is.
+ */
+export function downloadLink(html: string): string | null {
+  const anchors = html.match(/<a\b[^>]*>/gi) ?? [];
+  let href: string | null = null;
+  for (const a of anchors) {
+    const h = a.match(/\shref="([^"]+)"/i)?.[1];
+    if (!h) continue;
+    const isButton = /class="[^"]*(elementor-button|wp-block-button__link)[^"]*"/i.test(a);
+    const isFile = /\/(wp-content\/uploads|whitepapers)\/[^"?#]+\.(pdf|docx?|pptx?|xlsx?|zip)(\?|#|$)/i.test(h);
+    if (isButton || isFile) { href = decodeEntities(h); if (isFile) break; }
+  }
+  if (!href) return null;
+  try {
+    const u = new URL(href, "https://thetechmarketer.com");
+    const own = new Set(["thetechmarketer.com", "www.thetechmarketer.com"]);
+    try { if (process.env.WP_URL) own.add(new URL(process.env.WP_URL).hostname); } catch {}
+    if (own.has(u.hostname)) return u.pathname + u.search; // same site: the proxy hands /wp-content/ and file folders to WordPress
+    return u.protocol === "https:" || u.protocol === "http:" ? u.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Public mapping of MetForm's own `/entries/insert/<id>` URL to the WordPress we are configured for. */
 export function insertUrl(wpBase: string, formId: string) {
   return `${wpBase}/wp-json/metform/v1/entries/insert/${encodeURIComponent(formId)}`;
