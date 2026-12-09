@@ -9,7 +9,10 @@ const OLD: Record<string, string> = {
   politics: "/wp-content/uploads/2025/12/Politics-category-Cover-.png",
   marketing: "/wp-content/uploads/2025/12/Marketing-category-Cover-.png",
 };
-export const NEW_COVERS: string[] = [];
+// Uploaded to the new WordPress 2026-12-09 (34 covers, made with Codex, checked by eye).
+export const NEW_COVERS: string[] = [
+  "breaking-news", "business", "climate", "cloud", "crime", "cryptocurrency", "cybersecurity", "entertainment", "fashion", "finance", "gadget", "gadgets", "gaming", "geopolitics", "health", "iot", "logistics", "manufacturing", "markets", "media", "mobile", "news", "news-2", "policy", "science", "smartphone", "space", "sports", "supply-chain", "tech-news", "travel", "u-s-news", "weather", "world",
+];
 
 export function categoryCover(slug: string): string | null {
   if (OLD[slug]) return OLD[slug];
